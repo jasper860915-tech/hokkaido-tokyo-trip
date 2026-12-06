@@ -315,9 +315,9 @@
             </select>
           </div>
         </div>
-        <label class="flex items-center gap-2 px-3 py-2 rounded-xl bg-amber-50 border border-amber-200 cursor-pointer select-none">
-          <input id="modalStopIsBackup" type="checkbox" class="w-4 h-4 accent-amber-600 rounded" />
-          <span class="text-xs font-semibold text-amber-800">設為備案（顯示黃色「〇〇備案」標籤）</span>
+        <label class="flex items-center gap-2 px-3 py-2 rounded-xl bg-slate-100 border border-dashed border-slate-300 cursor-pointer select-none">
+          <input id="modalStopIsBackup" type="checkbox" class="w-4 h-4 accent-slate-600 rounded" />
+          <span class="text-xs font-semibold text-slate-700">設為備案（顯示淺灰虛線框「〇〇備案」標籤）</span>
         </label>
         <div>
           <label class="block text-xs font-semibold text-slate-600 mb-1">地點／店名</label>
@@ -843,7 +843,7 @@
     }
 
     function getCatBadgeClass(cat, catLabel) {
-      if (catLabel && catLabel.includes('備案')) return 'bg-amber-50 text-amber-700 border-amber-200';
+      if (catLabel && catLabel.includes('備案')) return 'bg-slate-100 text-slate-600 border-dashed border-slate-300';
       if (cat === 'claw') return 'bg-pink-50 text-pink-700 border-pink-200';
       if (cat === 'anime') return 'bg-indigo-50 text-indigo-700 border-indigo-200';
       if (cat === 'food') return 'bg-amber-50 text-amber-700 border-amber-200';
