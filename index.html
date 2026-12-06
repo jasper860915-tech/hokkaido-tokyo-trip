@@ -488,7 +488,8 @@
         if (stopsErr) throw stopsErr;
 
         if (!stopsData || stopsData.length === 0) {
-          await sb.from('trip_stops').upsert(INITIAL_STOPS);
+          const { error: up1 } = await sb.from('trip_stops').upsert(INITIAL_STOPS);
+          if (up1) throw up1;
           state.stops = JSON.parse(JSON.stringify(INITIAL_STOPS));
         } else {
           state.stops = stopsData;
@@ -498,7 +499,8 @@
         if (checkErr) throw checkErr;
 
         if (!checkData || checkData.length === 0) {
-          await sb.from('trip_checklist').upsert(INITIAL_CHECKLIST);
+          const { error: up2 } = await sb.from('trip_checklist').upsert(INITIAL_CHECKLIST);
+          if (up2) throw up2;
           state.checklist = JSON.parse(JSON.stringify(INITIAL_CHECKLIST));
         } else {
           state.checklist = checkData;
@@ -528,8 +530,11 @@
           })
           .subscribe();
       } catch (err) {
+        console.error('Supabase sync error:', err);
         loadLocalFallback();
-        badge.textContent = '⚠️ 同步連線失敗（本機模式）';
+        const reason = err && err.message ? err.message : '未知錯誤';
+        badge.textContent = '⚠️ 連線失敗：' + reason.slice(0, 28);
+        badge.title = reason;
       }
     }
 
