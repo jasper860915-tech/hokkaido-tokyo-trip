@@ -315,6 +315,10 @@
             </select>
           </div>
         </div>
+        <label class="flex items-center gap-2 px-3 py-2 rounded-xl bg-amber-50 border border-amber-200 cursor-pointer select-none">
+          <input id="modalStopIsBackup" type="checkbox" class="w-4 h-4 accent-amber-600 rounded" />
+          <span class="text-xs font-semibold text-amber-800">設為備案（顯示黃色「〇〇備案」標籤）</span>
+        </label>
         <div>
           <label class="block text-xs font-semibold text-slate-600 mb-1">地點／店名</label>
           <input id="modalStopName" type="text" placeholder="例如 札幌 PARCO 7F JUMP SHOP" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm" />
@@ -322,6 +326,10 @@
         <div>
           <label class="block text-xs font-semibold text-slate-600 mb-1">營業時間</label>
           <input id="modalStopHours" type="text" placeholder="例如 10:00–20:00" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-600 mb-1">Google 地圖連結或座標（選填）</label>
+          <input id="modalStopMapInput" type="text" placeholder="貼上 Google Maps 網址，或輸入 43.0964, 141.2576" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm" />
         </div>
         <div>
           <label class="block text-xs font-semibold text-slate-600 mb-1">行程說明／備註</label>
@@ -466,7 +474,8 @@
       { id: 's-animate', day_id: '1226', sort_order: 4, time: '13:30', name: 'Animate 札幌（丸大ビル 2F）', cat: 'anime', cat_label: '動漫周邊', hours: '11:00–20:00', note: '走地下步行空間到「大通」或「狸小路」，購買最新動漫立牌、徽章與漫畫。', partner_note: '', visited: false, lat: 43.0575, lng: 141.3555 },
       { id: 's-taito-sapporo', day_id: '1226', sort_order: 5, time: '15:00', name: 'TAITO STATION 札幌狸小路 2 丁目店 ＆ #C-pla 扭蛋', cat: 'claw', cat_label: '夾娃娃機', hours: '10:00–24:00', note: '狸小路拱廊內超好抓的大型夾娃娃機店，滿滿 Chiikawa、初音未來景品；旁邊 #C-pla 2/3/4 丁目店扭蛋超多。', partner_note: '', visited: false, lat: 43.0568, lng: 141.3543 },
       { id: 's-norbesa', day_id: '1226', sort_order: 6, time: '16:30', name: 'NORBESA 商場（駿河屋 1F/3F ＋ まんだらけ 2F）', cat: 'anime', cat_label: '動漫周邊', hours: '駿河屋 11:00–23:00 / まんだらけ 12:00–20:00', note: '北海道最大級動漫二手與模型尋寶聖地！1F 有 640 面萬代扭蛋機。', partner_note: '', visited: false, lat: 43.0559, lng: 141.3502 },
-      { id: 's-soupcurry', day_id: '1226', sort_order: 7, time: '19:00', name: '晚餐：湯咖哩 GARAKU / Suage+ 或 達摩成吉思汗', cat: 'food', cat_label: '美食推薦', hours: '17:00–21:30', note: '薄野周邊名店，吃完可順路逛 MEGA 唐吉訶德狸小路本店（24 小時營業）。', partner_note: '', visited: false, lat: 43.0551, lng: 141.3534 },
+      { id: 's-bookoff-miyanosawa', day_id: '1226', sort_order: 7, time: '17:30（備案）', name: '動漫備案：BOOKOFF SUPER BAZAAR 5号札幌宮の沢店（同棟キャッツアイ）', cat: 'anime', cat_label: '動漫備案', hours: '10:00–21:00', note: '北海道最大級 750 坪二手店（公仔、模型、卡牌超便宜，同棟有キャッツアイ夾娃娃機）。從 NORBESA 搭計程車約 20 分鐘；或搭地鐵東西線至「宮の沢駅」5 號站牌轉 55 / 宮57 公車至「西宮の沢5条2丁目」約 42–50 分鐘（12/25 包車日亦可順路）。', partner_note: '', visited: false, lat: 43.0964, lng: 141.2576 },
+      { id: 's-soupcurry', day_id: '1226', sort_order: 8, time: '19:00', name: '晚餐：湯咖哩 GARAKU / Suage+ 或 達摩成吉思汗', cat: 'food', cat_label: '美食推薦', hours: '17:00–21:30', note: '薄野周邊名店，吃完可順路逛 MEGA 唐吉訶德狸小路本店（24 小時營業）。', partner_note: '', visited: false, lat: 43.0551, lng: 141.3534 },
 
       { id: 'd3-move', day_id: '1227', sort_order: 1, time: '09:00', name: '札幌退房 → 包車北上（往美瑛／旭川）', cat: 'spot', cat_label: '包車移動', hours: '車程約 2～2.5 小時（視中途停靠點）', note: '可請包車順路停靠美瑛白金青池點燈（約 16:30–17:00 亮燈）或四季彩之丘／森林精靈露台。', partner_note: '', visited: false, lat: 43.5919, lng: 142.4646 },
       { id: 'd3-asahikawa', day_id: '1227', sort_order: 2, time: '18:00', name: '抵達旭川住宿 Check-in ＆ 市區晚餐', cat: 'food', cat_label: '住宿美食', hours: '晚上自由活動', note: '建議住 JR 旭川站附近，隔天 12/28 搭 6 號站牌巴士去旭山動物園最方便！', partner_note: '', visited: false, lat: 43.7627, lng: 142.3587 },
@@ -725,8 +734,10 @@
       document.getElementById('modalDayId').value = dayId;
       document.getElementById('modalStopTime').value = '';
       document.getElementById('modalStopCat').value = 'claw';
+      document.getElementById('modalStopIsBackup').checked = false;
       document.getElementById('modalStopName').value = '';
       document.getElementById('modalStopHours').value = '';
+      document.getElementById('modalStopMapInput').value = '';
       document.getElementById('modalStopNote').value = '';
       document.getElementById('stopModal').classList.remove('hidden');
     }
@@ -739,8 +750,10 @@
       document.getElementById('modalDayId').value = s.day_id;
       document.getElementById('modalStopTime').value = s.time || '';
       document.getElementById('modalStopCat').value = s.cat || 'spot';
+      document.getElementById('modalStopIsBackup').checked = !!(s.cat_label && s.cat_label.includes('備案'));
       document.getElementById('modalStopName').value = s.name || '';
       document.getElementById('modalStopHours').value = s.hours || '';
+      document.getElementById('modalStopMapInput').value = (s.lat && s.lng) ? `${s.lat}, ${s.lng}` : '';
       document.getElementById('modalStopNote').value = s.note || '';
       document.getElementById('stopModal').classList.remove('hidden');
     }
@@ -754,19 +767,28 @@
       const dayId = document.getElementById('modalDayId').value;
       const time = document.getElementById('modalStopTime').value.trim() || '彈性時間';
       const cat = document.getElementById('modalStopCat').value;
+      const isBackup = document.getElementById('modalStopIsBackup').checked;
       const name = document.getElementById('modalStopName').value.trim();
       const hours = document.getElementById('modalStopHours').value.trim();
+      const mapRaw = document.getElementById('modalStopMapInput').value.trim();
       const note = document.getElementById('modalStopNote').value.trim();
       if (!name) return showToast('請輸入地點／店名');
 
       const catLabels = { claw: '夾娃娃機', anime: '動漫周邊', food: '壽司／美食', spot: '景點／交通' };
+      const backupLabels = { claw: '夾娃娃機備案', anime: '動漫備案', food: '美食備案', spot: '景點備案' };
+      const finalLabel = isBackup ? backupLabels[cat] : catLabels[cat];
+      const parsedCoords = parseGoogleMapsCoords(mapRaw);
+      if (mapRaw && !parsedCoords) {
+        return showToast('無法辨識座標格式，請貼上含經緯度的 Google Maps 網址或「緯度, 經度」');
+      }
       const dayMeta = DAY_META.find(d => d.id === dayId);
 
       if (stopId) {
         const s = state.stops.find(x => x.id === stopId);
         if (s) {
-          s.time = time; s.cat = cat; s.cat_label = catLabels[cat]; s.name = name; s.hours = hours; s.note = note;
-          if (sb) await sb.from('trip_stops').update({ time, cat, cat_label: catLabels[cat], name, hours, note, updated_at: new Date().toISOString() }).eq('id', stopId);
+          s.time = time; s.cat = cat; s.cat_label = finalLabel; s.name = name; s.hours = hours; s.note = note;
+          if (parsedCoords) { s.lat = parsedCoords.lat; s.lng = parsedCoords.lng; }
+          if (sb) await sb.from('trip_stops').update({ time, cat, cat_label: finalLabel, name, hours, note, lat: s.lat, lng: s.lng, updated_at: new Date().toISOString() }).eq('id', stopId);
           else saveLocalFallback();
         }
       } else {
@@ -778,13 +800,13 @@
           time,
           name,
           cat,
-          cat_label: catLabels[cat],
+          cat_label: finalLabel,
           hours,
           note,
           partner_note: '',
           visited: false,
-          lat: dayMeta ? dayMeta.defaultLat : 35.7029,
-          lng: dayMeta ? dayMeta.defaultLng : 139.7770
+          lat: parsedCoords ? parsedCoords.lat : (dayMeta ? dayMeta.defaultLat : 35.7029),
+          lng: parsedCoords ? parsedCoords.lng : (dayMeta ? dayMeta.defaultLng : 139.7770)
         };
         state.stops.push(newStop);
         if (sb) await sb.from('trip_stops').insert(newStop);
@@ -820,11 +842,35 @@
       document.getElementById('visitedCounterBadge').textContent = `已打卡 ${count} / ${total} 站`;
     }
 
-    function getCatBadgeClass(cat) {
+    function getCatBadgeClass(cat, catLabel) {
+      if (catLabel && catLabel.includes('備案')) return 'bg-amber-50 text-amber-700 border-amber-200';
       if (cat === 'claw') return 'bg-pink-50 text-pink-700 border-pink-200';
       if (cat === 'anime') return 'bg-indigo-50 text-indigo-700 border-indigo-200';
       if (cat === 'food') return 'bg-amber-50 text-amber-700 border-amber-200';
       return 'bg-sky-50 text-sky-700 border-sky-200';
+    }
+
+    function openGoogleMapsStop(stopId) {
+      const s = state.stops.find(x => x.id === stopId);
+      if (!s) return;
+      const cleanName = (s.name || '').replace(/^(午餐備案|晚餐備案|動漫備案|晚餐首選|方案\s*[AB])：/g, '').trim();
+      const cityHint = ['1225', '1226'].includes(s.day_id) ? ' 札幌' : ['1227', '1228'].includes(s.day_id) ? ' 旭川' : ['1231', '0101', '0102'].includes(s.day_id) ? ' 東京' : ' 北海道';
+      const query = encodeURIComponent(cleanName + (cleanName.includes('札幌') || cleanName.includes('旭川') || cleanName.includes('東京') ? '' : cityHint));
+      window.open(`https://www.google.com/maps/search/?api=1&query=${query}`, '_blank', 'noopener');
+    }
+
+    function parseGoogleMapsCoords(raw) {
+      if (!raw) return null;
+      const txt = raw.trim();
+      let m = txt.match(/@(-?\d+\.\d+),\s*(-?\d+\.\d+)/);
+      if (!m) m = txt.match(/!3d(-?\d+\.\d+)!4d(-?\d+\.\d+)/);
+      if (!m) m = txt.match(/[?&](?:q|ll)=(-?\d+\.\d+),\s*(-?\d+\.\d+)/);
+      if (!m) m = txt.match(/(-?\d{1,3}\.\d{3,})[,\s]+(-?\d{1,3}\.\d{3,})/);
+      if (!m) return null;
+      const lat = parseFloat(m[1]);
+      const lng = parseFloat(m[2]);
+      if (isNaN(lat) || isNaN(lng) || lat < -90 || lat > 90 || lng < -180 || lng > 180) return null;
+      return { lat, lng };
     }
 
     function renderItinerary() {
@@ -866,7 +912,7 @@
                       <div class="min-w-0 flex-1">
                         <div class="flex flex-wrap items-center gap-2">
                           <span class="text-xs font-bold text-slate-500">${stop.time}</span>
-                          <span class="px-2 py-0.5 rounded-md text-[11px] font-semibold border ${getCatBadgeClass(stop.cat)}">${stop.cat_label}</span>
+                          <span class="px-2 py-0.5 rounded-md text-[11px] font-semibold border ${getCatBadgeClass(stop.cat, stop.cat_label)}">${stop.cat_label}</span>
                           <span class="text-[11px] text-slate-500">${stop.hours || ''}</span>
                         </div>
                         <h4 class="text-sm font-bold text-slate-900 mt-1 ${isDone ? 'line-through text-slate-500' : ''}">${stop.name}</h4>
@@ -881,6 +927,9 @@
                   <div class="flex flex-wrap items-center justify-end gap-1.5 mt-2.5 pt-2 border-t border-slate-100">
                     <button type="button" onclick="openEditModal('${stop.id}')" class="px-2 py-1 rounded-lg text-xs text-slate-500 hover:bg-slate-100">編輯</button>
                     <button type="button" onclick="deleteStop('${stop.id}')" class="px-2 py-1 rounded-lg text-xs text-slate-400 hover:text-rose-600 hover:bg-rose-50">刪除</button>
+                    <button type="button" onclick="openGoogleMapsStop('${stop.id}')" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-semibold text-blue-700 bg-blue-50 hover:bg-blue-100 border border-blue-200 transition">
+                      <i data-lucide="navigation" class="w-3.5 h-3.5"></i>Google 導航
+                    </button>
                     <button type="button" onclick="focusStopOnMap('${stop.id}', ${stop.lat}, ${stop.lng})" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 transition">
                       <i data-lucide="map-pin" class="w-3.5 h-3.5"></i>在地圖查看
                     </button>
@@ -922,7 +971,7 @@
           <div>
             <div class="flex items-center justify-between gap-2 mb-1.5">
               <span class="px-2 py-0.5 rounded-full text-[11px] font-bold text-white" style="background:${s.dayColor}">${s.dayLabel}</span>
-              <span class="px-2 py-0.5 rounded-md text-[11px] font-semibold border ${getCatBadgeClass(s.cat)}">${s.cat_label}</span>
+              <span class="px-2 py-0.5 rounded-md text-[11px] font-semibold border ${getCatBadgeClass(s.cat, s.cat_label)}">${s.cat_label}</span>
             </div>
             <h4 class="text-sm font-bold text-slate-900">${s.name}</h4>
             <p class="text-[11px] text-slate-500 mt-0.5">${s.hours || ''}</p>
@@ -930,7 +979,10 @@
             ${s.partner_note ? `<p class="text-xs text-rose-700 bg-rose-50 px-2 py-1 rounded-md mt-2">💬 註記：${s.partner_note}</p>` : ''}
           </div>
           <div class="flex items-center justify-between pt-2 border-t border-slate-100">
-            <button type="button" onclick="focusStopOnMap('${s.id}', ${s.lat}, ${s.lng})" class="text-xs font-semibold text-rose-600 hover:underline">在地圖定位 →</button>
+            <div class="flex items-center gap-3">
+              <button type="button" onclick="focusStopOnMap('${s.id}', ${s.lat}, ${s.lng})" class="text-xs font-semibold text-rose-600 hover:underline">在地圖定位</button>
+              <button type="button" onclick="openGoogleMapsStop('${s.id}')" class="text-xs font-semibold text-blue-600 hover:underline">Google 導航 ↗</button>
+            </div>
             <button type="button" onclick="toggleVisited('${s.id}')" class="text-xs font-semibold ${s.visited ? 'text-emerald-600' : 'text-slate-500'}">
               ${s.visited ? '✓ 已打卡' : '標記已逛'}
             </button>
