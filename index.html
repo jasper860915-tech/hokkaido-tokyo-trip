@@ -199,6 +199,40 @@
         <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-3">
           <div class="flex items-center justify-between">
             <h3 class="text-lg font-bold text-slate-900 flex items-center gap-2">
+              <i data-lucide="bed-double" class="w-5 h-5 text-blue-600"></i>
+              札幌住宿：Fine Class Sapporo Kotoni
+            </h3>
+            <span class="px-2.5 py-0.5 rounded-md bg-blue-50 text-blue-700 text-xs font-bold">12/25–12/27</span>
+          </div>
+          <p class="text-sm font-semibold text-slate-800">063-0811 北海道札幌市西區琴似 1 条 1-chōme-7</p>
+          <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+            <span class="text-xs text-slate-600">12/25 (五) 入住 → 12/27 (日) 退房</span>
+            <button type="button" onclick="focusLocation(43.0804326, 141.3083274, 'Fine Class Sapporo Kotoni')" class="px-3 py-1.5 rounded-lg bg-slate-900 text-white text-xs font-semibold hover:bg-slate-700 transition">
+              在地圖查看位置
+            </button>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-3">
+          <div class="flex items-center justify-between">
+            <h3 class="text-lg font-bold text-slate-900 flex items-center gap-2">
+              <i data-lucide="bed-double" class="w-5 h-5 text-amber-600"></i>
+              旭川住宿：JR INN Asahikawa
+            </h3>
+            <span class="px-2.5 py-0.5 rounded-md bg-amber-50 text-amber-700 text-xs font-bold">12/27–12/31</span>
+          </div>
+          <p class="text-sm font-semibold text-slate-800">070-0030 北海道旭川市宮下通 7-2-5（JR 旭川站直結）</p>
+          <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+            <span class="text-xs text-slate-600">12/27 (日) 入住 → 12/31 (四) 退房</span>
+            <button type="button" onclick="focusLocation(43.763641, 142.3573389, 'JR INN Asahikawa')" class="px-3 py-1.5 rounded-lg bg-slate-900 text-white text-xs font-semibold hover:bg-slate-700 transition">
+              在地圖查看位置
+            </button>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-3">
+          <div class="flex items-center justify-between">
+            <h3 class="text-lg font-bold text-slate-900 flex items-center gap-2">
               <i data-lucide="home" class="w-5 h-5 text-rose-500"></i>
               東京住宿：Airbnb（台東區）
             </h3>
@@ -240,6 +274,9 @@
               <button type="button" data-cat="anime" class="cat-pill px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 whitespace-nowrap">🎌 動漫周邊</button>
               <button type="button" data-cat="food" class="cat-pill px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 whitespace-nowrap">🍣 壽司與美食</button>
               <button type="button" data-cat="spot" class="cat-pill px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 whitespace-nowrap">🐧 景點與交通</button>
+              <button type="button" data-cat="drug" class="cat-pill px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 whitespace-nowrap">💊 藥妝／購物</button>
+              <button type="button" data-cat="hotel" class="cat-pill px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 whitespace-nowrap">🏠 住宿</button>
+              <button type="button" data-cat="ski" class="cat-pill px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 whitespace-nowrap">⛷️ 滑雪／租借</button>
             </div>
           </div>
         </div>
@@ -315,6 +352,9 @@
               <option value="claw">夾娃娃機</option>
               <option value="anime">動漫周邊</option>
               <option value="food">壽司／美食</option>
+              <option value="drug">藥妝／購物</option>
+              <option value="hotel">住宿</option>
+              <option value="ski">滑雪／租借</option>
               <option value="spot">景點／交通</option>
             </select>
           </div>
@@ -334,6 +374,19 @@
         <div>
           <label class="block text-xs font-semibold text-slate-600 mb-1">Google 地圖連結或座標（選填）</label>
           <input id="modalStopMapInput" type="text" placeholder="貼上 Google Maps 網址，或輸入 43.0964, 141.2576" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-600 mb-1">地圖圖釘圖示（選填）</label>
+          <select id="modalStopIcon" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm bg-white">
+            <option value="auto">自動依分類判斷</option>
+            <option value="food">🍴 美食刀叉</option>
+            <option value="claw">🎮 夾娃娃機／遊戲</option>
+            <option value="anime">🛍️ 購物袋（動漫／藥妝）</option>
+            <option value="hotel">🏠 住宿飯店</option>
+            <option value="ski">⛷️ 滑雪／雪具</option>
+            <option value="plane">✈️ 機場／交通</option>
+            <option value="star">⭐ 景點地標</option>
+          </select>
         </div>
         <div>
           <label class="block text-xs font-semibold text-slate-600 mb-1">行程說明／備註</label>
@@ -472,6 +525,7 @@
     const INITIAL_STOPS = [
       { id: 'd1-cts', day_id: '1225', sort_order: 1, time: '10:55', name: '抵達新千歲機場（CTS）＆ 與包車司機會合', cat: 'spot', cat_label: '航班抵達', hours: '06:20 TPE T1 起飛（託運 20 kg）', note: '領取行李與入境後，可先在機場買北海道限定伴手禮或吃拉麵道場，再搭包車出發。', partner_note: '', visited: false, lat: 42.7752, lng: 141.6923 },
       { id: 'd1-charter', day_id: '1225', sort_order: 2, time: '12:30', name: '包車行程（待補充：小樽／支笏湖／札幌市區等）', cat: 'spot', cat_label: '包車行程', hours: '全日包車彈性安排', note: '可點擊下方「編輯」或按「＋ 新增景點」把確認好的包車景點與札幌飯店地址記進來。', partner_note: '', visited: false, lat: 43.068611, lng: 141.350778 },
+      { id: 'd1-kotoni-hotel', day_id: '1225', sort_order: 3, time: '15:00', name: '入住札幌住宿：Fine Class Sapporo Kotoni（12/25–12/27）', cat: 'hotel', cat_label: '住宿', hours: '12/25 入住 ～ 12/27 退房', note: '地址：札幌市西區琴似 1 条 1-chōme-7（12/25–12/27 連住兩晚）。', partner_note: '', visited: false, lat: 43.0804326, lng: 141.3083274 },
       { id: 's-pokecen', day_id: '1226', sort_order: 1, time: '10:00', name: '寶可夢中心 札幌店（大丸百貨 8F）', cat: 'anime', cat_label: '動漫周邊', hours: '10:00–20:00', note: '札幌車站直結，必看北海道限定雪六尾娃娃與周邊；同棟 APIA B1 有三麗鷗、東急百貨 9F 有萬代扭蛋與夾娃娃機。', partner_note: '', visited: false, lat: 43.0680, lng: 141.3496 },
       { id: 's-hanamaru', day_id: '1226', sort_order: 2, time: '11:00', name: '迴轉壽司 根室花丸（JR 塔 Stellar Place 6F）', cat: 'food', cat_label: '壽司推薦', hours: '11:00–22:00', note: '推薦把「壽司日」排這天！建議 10:30–10:45 先上 6 樓抽號碼牌，再去逛百貨等叫號。扇貝、鮭魚卵、炙燒比目魚必點。', partner_note: '', visited: false, lat: 43.0686, lng: 141.3515 },
       { id: 's-lunch-backup', day_id: '1226', sort_order: 3, time: '11:30（備案）', name: '午餐備案：十勝豚丼 いっぴん ／ 奧芝商店 駅前創成寺', cat: 'food', cat_label: '美食備案', hours: '十勝豚丼 11:00–22:00 ／ 奧芝商店 11:00–15:00、17:00–21:00', note: '若改在東京吃壽司：十勝豚丼就在同棟 Stellar Place 6F（炭火直烤豚丼免改動線）；奧芝商店在札幌站步行 3 分鐘（元祖鮮蝦高湯湯咖哩）。', partner_note: '', visited: false, lat: 43.0686, lng: 141.3518 },
@@ -483,13 +537,18 @@
 
       { id: 'd3-move', day_id: '1227', sort_order: 1, time: '09:00', name: '札幌退房 → 包車北上（往美瑛／旭川）', cat: 'spot', cat_label: '包車移動', hours: '車程約 2～2.5 小時（視中途停靠點）', note: '可請包車順路停靠美瑛白金青池點燈（約 16:30–17:00 亮燈）或四季彩之丘／森林精靈露台。', partner_note: '', visited: false, lat: 43.5919, lng: 142.4646 },
       { id: 'd3-asahikawa', day_id: '1227', sort_order: 2, time: '18:00', name: '抵達旭川住宿 Check-in ＆ 市區晚餐', cat: 'food', cat_label: '住宿美食', hours: '晚上自由活動', note: '建議住 JR 旭川站附近，隔天 12/28 搭 6 號站牌巴士去旭山動物園最方便！', partner_note: '', visited: false, lat: 43.7627, lng: 142.3587 },
+      { id: 'd3-jrinn-hotel', day_id: '1227', sort_order: 3, time: '18:00', name: '入住旭川住宿：JR INN Asahikawa（12/27–12/31）', cat: 'hotel', cat_label: '住宿', hours: '12/27 入住 ～ 12/31 退房', note: '地址：旭川市宮下通 7-2-5（JR 旭川站直結，12/27–12/31 連住 4 晚，旁邊就是租雪具店）。', partner_note: '', visited: false, lat: 43.763641, lng: 142.3573389 },
       { id: 'a-bus', day_id: '1228', sort_order: 1, time: '09:40', name: 'JR 旭川站前 6 號巴士站牌出發', cat: 'spot', cat_label: '交通提醒', hours: '每 30 分鐘一班', note: '⚠️ 41 / 47 號巴士不支援 Suica / ICOCA！請準備 ¥670 現金或旭川巴士一日券。', partner_note: '', visited: false, lat: 43.7627, lng: 142.3587 },
       { id: 'a-zoo', day_id: '1228', sort_order: 2, time: '10:30', name: '旭山動物園（西門入園 → 11:00 企鵝散步）', cat: 'spot', cat_label: '核心景點', hours: '10:30–15:30（最後入園 15:00）', note: '門票 ¥1,000。建議從西門入園先到企鵝散步轉彎處卡位，看完再去企鵝館水中隧道、海豹館、北極熊館。', partner_note: '', visited: false, lat: 43.768488, lng: 142.479512 },
       { id: 'a-daikokuya', day_id: '1228', sort_order: 3, time: '17:00', name: '晚餐首選：旭川成吉思汗大黑屋', cat: 'food', cat_label: '美食推薦', hours: '16:00–23:00（建議訂位）', note: '旭川人氣第一烤羊肉，肉質鮮嫩無羊騷味；吃完可逛 JR 旭川站直結 AEON MALL 旭川站前。', partner_note: '', visited: false, lat: 43.7668, lng: 142.3575 },
       { id: 'a-ramen-backup', day_id: '1228', sort_order: 4, time: '17:30（備案）', name: '晚餐備案：拉麵山頭火 旭川本店 ／ 梅光軒 旭川本店', cat: 'food', cat_label: '美食備案', hours: '山頭火 11:00–22:00 ／ 梅光軒 11:00–15:30、17:00–21:00', note: '若沒訂到大黑屋或想喝熱湯：山頭火本店在 1 條通 8 丁目（鹽味豚骨溫潤不死鹹）；梅光軒本店在 2 條通 8 丁目 B1F（雙湯頭醬油拉麵老店）。', partner_note: '', visited: false, lat: 43.7647, lng: 142.3592 },
 
       { id: 'd5-ski1', day_id: '1229', sort_order: 1, time: '08:30', name: '雪場集合・租借雪具與換裝', cat: 'spot', cat_label: '滑雪行程', hours: '全日滑雪', note: '記得攜帶雪鏡、防水手套、護具與防曬；可點擊「編輯」記錄雪場名稱與纜車票資訊。', partner_note: '', visited: false, lat: 43.3324, lng: 142.3582 },
+      { id: 'd5-asahiflow-rental', day_id: '1229', sort_order: 2, time: '07:30–08:30', name: '租借雪具：ASAHI FLOW 旭川雪具租借店', cat: 'ski', cat_label: '滑雪／租借', hours: '領取 07:30–08:30 ／ 退還 18:00', note: '地址：宮下通 7-3897-12 第一生命ビル 102 室（JR INN Asahikawa 旁）。', partner_note: '', visited: false, lat: 43.7650004, lng: 142.3575022 },
+      { id: 'd5-kamui-ski', day_id: '1229', sort_order: 3, time: '10:00–15:00', name: '滑雪 Day 1：神居滑雪場（Kamui Ski Links）', cat: 'ski', cat_label: '滑雪／租借', hours: '滑雪時間 10:00–15:00', note: '地址：北海道旭川市神居町西丘 112；18:00 前回市區 ASAHI FLOW 歸還／調整雪具。', partner_note: '', visited: false, lat: 43.704967, lng: 142.187102 },
       { id: 'd6-ski2', day_id: '1230', sort_order: 1, time: '09:00', name: '雪場 Day 2 暢滑 ＆ 歸還裝備', cat: 'spot', cat_label: '滑雪行程', hours: '全日滑雪', note: '傍晚回旭川市區吃晚餐並整理大行李，隔天 07:06 要搭往旭川機場的巴士。', partner_note: '', visited: false, lat: 43.3324, lng: 142.3582 },
+      { id: 'd6-asahiflow-rental', day_id: '1230', sort_order: 2, time: '07:30–08:30', name: '領取／歸還雪具：ASAHI FLOW 旭川雪具租借店', cat: 'ski', cat_label: '滑雪／租借', hours: '領取 07:30–08:30 ／ 退還 18:00', note: '18:00 準時歸還雪具。', partner_note: '', visited: false, lat: 43.7650004, lng: 142.3575022 },
+      { id: 'd6-kamui-ski', day_id: '1230', sort_order: 3, time: '10:00–15:00', name: '滑雪 Day 2：神居滑雪場（Kamui Ski Links）', cat: 'ski', cat_label: '滑雪／租借', hours: '滑雪時間 10:00–15:00', note: '第二天暢滑至 15:00，傍晚回旭川 18:00 退還雪具。', partner_note: '', visited: false, lat: 43.704967, lng: 142.187102 },
       { id: 't-akj', day_id: '1231', sort_order: 1, time: '07:06', name: 'JR 旭川站 9 號乘車處 → 旭川機場（NH4782）', cat: 'spot', cat_label: '航班交通', hours: '07:06 發車 → 07:50 抵機場（¥860）', note: '09:25 起飛（AIR DO 聯營），11:10 抵達羽田機場第 2 航廈。', partner_note: '', visited: false, lat: 43.6708, lng: 142.4475 },
       { id: 't-airbnb', day_id: '1231', sort_order: 2, time: '12:45', name: '秋葉原／御徒町寄放行李 → 台東 2 丁目 Airbnb', cat: 'spot', cat_label: '住宿基地', hours: '15:00 後入住', note: '從羽田 T2 搭單軌至濱松町轉 JR 至秋葉原/御徒町。先鎖置物櫃輕裝開逛，15:00 後再入住（2F 無電梯）。', partner_note: '', visited: false, lat: 35.702935, lng: 139.777010 },
       { id: 't-radiokaikan', day_id: '1231', sort_order: 3, time: '13:30', name: '秋葉原 Radio 會館（AmiAmi / K-BOOKS）', cat: 'anime', cat_label: '動漫周邊', hours: '12/31 多數櫃位 16:00–20:00 打烊', note: 'JR 秋葉原電器街口出站即達，公仔模型與壓克力立牌最齊全，建議抵東京第一站先衝這裡！', partner_note: '', visited: false, lat: 35.6980, lng: 139.7720 },
@@ -572,7 +631,7 @@
           const { error: up1 } = await sb.from('trip_stops').upsert(missingStops);
           if (up1) throw up1;
           const { data: refreshed } = await sb.from('trip_stops').select('*').order('sort_order', { ascending: true });
-          state.stops = refreshed || [...(stopsData || []), ...missingStops];
+          state.stops = sortStopsChronologically(refreshed || [...(stopsData || []), ...missingStops]);
         } else {
           state.stops = stopsData;
         }
@@ -636,6 +695,38 @@
     }
 
     function getPinSvg(stop) {
+      const custom = getCustomIconsMap()[stop.id];
+      const n = (stop.name || '') + ' ' + (stop.cat_label || '');
+      const type = custom || (
+        stop.cat === 'food' ? 'food' :
+        stop.cat === 'claw' ? 'claw' :
+        (stop.cat === 'anime' || stop.cat === 'drug') ? 'anime' :
+        (stop.cat === 'hotel' || n.includes('住宿') || n.includes('Airbnb') || n.includes('飯店') || n.includes('INN') || n.includes('Kotoni')) ? 'hotel' :
+        (stop.cat === 'ski' || n.includes('滑雪') || n.includes('雪具')) ? 'ski' :
+        (n.includes('機場') || n.includes('航班') || n.includes('Skyliner')) ? 'plane' : 'star'
+      );
+      if (type === 'food') {
+        return '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2v0a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/></svg>';
+      }
+      if (type === 'claw') {
+        return '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="6" x2="10" y1="12" y2="12"/><line x1="8" x2="8" y1="10" y2="14"/><line x1="15" x2="15.01" y1="13" y2="13"/><line x1="18" x2="18.01" y1="11" y2="11"/><rect width="20" height="12" x="2" y="6" rx="2"/></svg>';
+      }
+      if (type === 'anime') {
+        return '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>';
+      }
+      if (type === 'ski') {
+        return '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="2" x2="22" y1="12" y2="12"/><line x1="12" x2="12" y1="2" y2="22"/><path d="m20 16-4-4 4-4"/><path d="m4 8 4 4-4 4"/><path d="m16 4-4 4-4-4"/><path d="m8 20 4-4 4 4"/></svg>';
+      }
+      if (type === 'plane') {
+        return '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/></svg>';
+      }
+      if (type === 'hotel') {
+        return '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>';
+      }
+      return '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>';
+    }
+
+    function _unused_old_getPinSvg(stop) {
       const n = (stop.name || '') + ' ' + (stop.cat_label || '');
       if (stop.cat === 'food') {
         return '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2v0a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/></svg>';
@@ -823,6 +914,7 @@
       document.getElementById('modalStopName').value = '';
       document.getElementById('modalStopHours').value = '';
       document.getElementById('modalStopMapInput').value = '';
+      document.getElementById('modalStopIcon').value = 'auto';
       document.getElementById('modalStopNote').value = '';
       document.getElementById('stopModal').classList.remove('hidden');
     }
@@ -839,6 +931,7 @@
       document.getElementById('modalStopName').value = s.name || '';
       document.getElementById('modalStopHours').value = s.hours || '';
       document.getElementById('modalStopMapInput').value = (s.lat && s.lng) ? `${s.lat}, ${s.lng}` : '';
+      document.getElementById('modalStopIcon').value = getCustomIconsMap()[s.id] || 'auto';
       document.getElementById('modalStopNote').value = s.note || '';
       document.getElementById('stopModal').classList.remove('hidden');
     }
@@ -859,8 +952,9 @@
       const note = document.getElementById('modalStopNote').value.trim();
       if (!name) return showToast('請輸入地點／店名');
 
-      const catLabels = { claw: '夾娃娃機', anime: '動漫周邊', food: '壽司／美食', spot: '景點／交通' };
-      const backupLabels = { claw: '夾娃娃機備案', anime: '動漫備案', food: '美食備案', spot: '景點備案' };
+      const iconChoice = document.getElementById('modalStopIcon').value;
+      const catLabels = { claw: '夾娃娃機', anime: '動漫周邊', food: '壽司／美食', drug: '藥妝／購物', hotel: '住宿', ski: '滑雪／租借', spot: '景點／交通' };
+      const backupLabels = { claw: '夾娃娃機備案', anime: '動漫備案', food: '美食備案', drug: '藥妝備案', hotel: '住宿備案', ski: '滑雪備案', spot: '景點備案' };
       const finalLabel = isBackup ? backupLabels[cat] : catLabels[cat];
       const parsedCoords = parseGoogleMapsCoords(mapRaw);
       if (mapRaw && !parsedCoords) {
@@ -869,6 +963,7 @@
       const dayMeta = DAY_META.find(d => d.id === dayId);
 
       if (stopId) {
+        setCustomIconForStop(stopId, iconChoice);
         const s = state.stops.find(x => x.id === stopId);
         if (s) {
           s.time = time; s.cat = cat; s.cat_label = finalLabel; s.name = name; s.hours = hours; s.note = note;
@@ -893,6 +988,7 @@
           lat: parsedCoords ? parsedCoords.lat : (dayMeta ? dayMeta.defaultLat : 35.7029),
           lng: parsedCoords ? parsedCoords.lng : (dayMeta ? dayMeta.defaultLng : 139.7770)
         };
+        setCustomIconForStop(newStop.id, iconChoice);
         state.stops.push(newStop);
         if (sb) await sb.from('trip_stops').insert(newStop);
         else saveLocalFallback();
@@ -927,11 +1023,37 @@
       document.getElementById('visitedCounterBadge').textContent = `已打卡 ${count} / ${total} 站`;
     }
 
+    function getCustomIconsMap() {
+      try { return JSON.parse(localStorage.getItem('trip_custom_icons') || '{}'); } catch { return {}; }
+    }
+    function setCustomIconForStop(stopId, iconType) {
+      const m = getCustomIconsMap();
+      if (!iconType || iconType === 'auto') delete m[stopId];
+      else m[stopId] = iconType;
+      localStorage.setItem('trip_custom_icons', JSON.stringify(m));
+    }
+    function sortStopsChronologically(stops) {
+      const dayOrder = {};
+      DAY_META.forEach((d, i) => { dayOrder[d.id] = i; });
+      return [...stops].sort((a, b) => {
+        const da = dayOrder[a.day_id] ?? 99;
+        const db = dayOrder[b.day_id] ?? 99;
+        if (da !== db) return da - db;
+        const oa = a.sort_order ?? 999;
+        const ob = b.sort_order ?? 999;
+        if (oa !== ob) return oa - ob;
+        return (a.time || '').localeCompare(b.time || '');
+      });
+    }
+
     function getCatBadgeClass(cat, catLabel) {
       if (catLabel && catLabel.includes('備案')) return 'bg-slate-100 text-slate-600 border-dashed border-slate-300';
       if (cat === 'claw') return 'bg-pink-50 text-pink-700 border-pink-200';
       if (cat === 'anime') return 'bg-indigo-50 text-indigo-700 border-indigo-200';
       if (cat === 'food') return 'bg-amber-50 text-amber-700 border-amber-200';
+      if (cat === 'drug') return 'bg-emerald-50 text-emerald-700 border-emerald-200';
+      if (cat === 'hotel') return 'bg-violet-50 text-violet-700 border-violet-200';
+      if (cat === 'ski') return 'bg-cyan-50 text-cyan-700 border-cyan-200';
       return 'bg-sky-50 text-sky-700 border-sky-200';
     }
 
@@ -1036,7 +1158,7 @@
       const grid = document.getElementById('placesDirectoryGrid');
       const q = state.placeQuery.trim().toLowerCase();
 
-      const allStops = state.stops.map(s => {
+      const allStops = sortStopsChronologically(state.stops).map(s => {
         const d = DAY_META.find(m => m.id === s.day_id) || DAY_META[0];
         return { ...s, dayLabel: d.dateLabel, dayColor: d.color };
       });
