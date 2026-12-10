@@ -67,11 +67,12 @@
         </button>
       </div>
 
-      <nav class="grid grid-cols-4 lg:flex items-center gap-1" aria-label="主導覽">
-        <button type="button" data-tab="itinerary" class="tab-btn px-2 sm:px-3 py-1.5 rounded-full text-[11px] sm:text-sm font-semibold whitespace-nowrap text-center transition bg-slate-900 text-white">行程規劃</button>
-        <button type="button" data-tab="bookings" class="tab-btn px-2 sm:px-3 py-1.5 rounded-full text-[11px] sm:text-sm font-semibold whitespace-nowrap text-center transition text-slate-600 hover:bg-slate-100">機票住宿</button>
-        <button type="button" data-tab="places" class="tab-btn px-2 sm:px-3 py-1.5 rounded-full text-[11px] sm:text-sm font-semibold whitespace-nowrap text-center transition text-slate-600 hover:bg-slate-100">店家總覽</button>
-        <button type="button" data-tab="checklist" class="tab-btn px-2 sm:px-3 py-1.5 rounded-full text-[11px] sm:text-sm font-semibold whitespace-nowrap text-center transition text-slate-600 hover:bg-slate-100">行前清單</button>
+      <nav class="grid grid-cols-5 lg:flex items-center gap-1" aria-label="主導覽">
+        <button type="button" data-tab="itinerary" class="tab-btn px-1.5 sm:px-3 py-1.5 rounded-full text-[11px] sm:text-sm font-semibold whitespace-nowrap text-center transition bg-slate-900 text-white">行程規劃</button>
+        <button type="button" data-tab="bookings" class="tab-btn px-1.5 sm:px-3 py-1.5 rounded-full text-[11px] sm:text-sm font-semibold whitespace-nowrap text-center transition text-slate-600 hover:bg-slate-100">機票住宿</button>
+        <button type="button" data-tab="places" class="tab-btn px-1.5 sm:px-3 py-1.5 rounded-full text-[11px] sm:text-sm font-semibold whitespace-nowrap text-center transition text-slate-600 hover:bg-slate-100">店家總覽</button>
+        <button type="button" data-tab="supermarkets" class="tab-btn px-1.5 sm:px-3 py-1.5 rounded-full text-[11px] sm:text-sm font-semibold whitespace-nowrap text-center transition text-slate-600 hover:bg-slate-100">超市</button>
+        <button type="button" data-tab="checklist" class="tab-btn px-1.5 sm:px-3 py-1.5 rounded-full text-[11px] sm:text-sm font-semibold whitespace-nowrap text-center transition text-slate-600 hover:bg-slate-100">行前清單</button>
       </nav>
     </div>
   </header>
@@ -283,7 +284,162 @@
         <div id="placesDirectoryGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5"></div>
       </div>
 
-      <!-- TAB 4: CHECKLIST -->
+      <!-- TAB 4: SUPERMARKETS -->
+      <div id="tab-supermarkets" class="tab-panel hidden space-y-5">
+        <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-sm space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h2 class="text-base sm:text-lg font-extrabold text-slate-900">生鮮超市與晚間折扣攻略（含黑毛和牛）</h2>
+              <p class="text-xs text-slate-600 mt-0.5">依札幌、旭川、東京住宿位置整理，皆可買到生鮮熟食與黑毛和牛；晚間關門前 1–2 小時常有 20%～50%（半額）折扣。</p>
+            </div>
+            <span class="px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 text-[11px] font-bold">生鮮・熟食・和牛</span>
+          </div>
+          <div class="text-xs text-amber-800 bg-amber-50 border border-amber-200 rounded-xl p-3 space-y-1">
+            <p><strong>採買提醒：</strong>北海道（札幌／旭川）住飯店無爐具，建議買<strong>和牛熟食便當或炙燒壽司</strong>；東京 Airbnb 若有爐具與鍋子再買生和牛回去煎（生鮮肉品不可帶回台灣）。東京 <strong>01/01 元旦</strong>多數連鎖超市公休，建議優先去<strong>吉池本店</strong>或<strong>肉のハナマサ</strong>。</p>
+          </div>
+        </div>
+
+        <!-- Sapporo -->
+        <section class="space-y-3">
+          <div class="flex items-center gap-2 px-1">
+            <span class="w-2.5 h-2.5 rounded-full bg-blue-600"></span>
+            <h3 class="text-sm font-extrabold text-slate-900">札幌（12/25–12/27 住琴似 Fine Class）</h3>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+            <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm flex flex-col justify-between space-y-3">
+              <div>
+                <div class="flex items-center justify-between gap-2 mb-1.5">
+                  <span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-blue-50 text-blue-700 border border-blue-200">札幌・琴似</span>
+                  <span class="text-[11px] font-semibold text-slate-500">08:00–22:00</span>
+                </div>
+                <h4 class="text-sm font-bold text-slate-900">AEON 札幌琴似店（B2F 食品賣場）</h4>
+                <p class="text-[11px] text-slate-500 mt-0.5">札幌市西區琴似 2 条 4-2-2（東西線「琴似站」直結，步行 5–7 分）</p>
+                <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">生魚片、握壽司、北海道水果與北海道產黑毛和牛齊全；通常 <strong>19:30–21:00</strong> 陸續貼出 20%～50%（半額）折扣。飯店無廚房建議主攻熟食與生魚片。</p>
+              </div>
+              <div class="flex items-center justify-end gap-1.5 pt-2 border-t border-slate-100">
+                <button type="button" onclick="window.open('https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent('イオン札幌琴似店 43.07675,141.302949'), '_blank', 'noopener')" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-semibold text-blue-700 bg-blue-50 hover:bg-blue-100 border border-blue-200 transition">Google 導航</button>
+                <button type="button" onclick="focusLocation(43.07675, 141.302949, 'AEON 札幌琴似店')" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 transition">在地圖查看</button>
+              </div>
+            </div>
+
+            <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm flex flex-col justify-between space-y-3">
+              <div>
+                <div class="flex items-center justify-between gap-2 mb-1.5">
+                  <span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-blue-50 text-blue-700 border border-blue-200">札幌・琴似</span>
+                  <span class="text-[11px] font-semibold text-emerald-700">24 小時營業</span>
+                </div>
+                <h4 class="text-sm font-bold text-slate-900">MaxValu 琴似店</h4>
+                <p class="text-[11px] text-slate-500 mt-0.5">札幌市西區琴似 2 条 4-1-8（AEON 琴似旁）</p>
+                <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">24 小時營業！12/26 晚上逛完狸小路搭末班地鐵回來，也能順路買草莓、北海道鮮奶、黑毛和牛或打折宵夜。</p>
+              </div>
+              <div class="flex items-center justify-end gap-1.5 pt-2 border-t border-slate-100">
+                <button type="button" onclick="window.open('https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent('マックスバリュ琴似店 43.077008,141.30344'), '_blank', 'noopener')" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-semibold text-blue-700 bg-blue-50 hover:bg-blue-100 border border-blue-200 transition">Google 導航</button>
+                <button type="button" onclick="focusLocation(43.077008, 141.30344, 'MaxValu 琴似店')" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 transition">在地圖查看</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Asahikawa -->
+        <section class="space-y-3">
+          <div class="flex items-center gap-2 px-1">
+            <span class="w-2.5 h-2.5 rounded-full bg-amber-500"></span>
+            <h3 class="text-sm font-extrabold text-slate-900">旭川（12/27–12/31 住 JR INN Asahikawa）</h3>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+            <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm flex flex-col justify-between space-y-3">
+              <div>
+                <div class="flex items-center justify-between gap-2 mb-1.5">
+                  <span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-amber-50 text-amber-700 border border-amber-200">旭川・站前直結</span>
+                  <span class="text-[11px] font-semibold text-slate-500">08:00–22:00</span>
+                </div>
+                <h4 class="text-sm font-bold text-slate-900">AEON 旭川駅前店（直營食品賣場）</h4>
+                <p class="text-[11px] text-slate-500 mt-0.5">旭川市宮下通 7-2-5（與 JR INN 同一棟樓下，免吹雪）</p>
+                <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">看企鵝或滑雪回飯店直接下樓就能逛！約 <strong>19:30–21:30</strong> 最容易撿到半額壽司、烤串、水果與北海道產黑毛和牛（住飯店建議買和牛熟食便當）。</p>
+              </div>
+              <div class="flex items-center justify-end gap-1.5 pt-2 border-t border-slate-100">
+                <button type="button" onclick="window.open('https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent('イオン旭川駅前店 43.763641,142.3573389'), '_blank', 'noopener')" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-semibold text-blue-700 bg-blue-50 hover:bg-blue-100 border border-blue-200 transition">Google 導航</button>
+                <button type="button" onclick="focusLocation(43.763641, 142.3573389, 'AEON 旭川駅前店')" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 transition">在地圖查看</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Tokyo -->
+        <section class="space-y-3">
+          <div class="flex items-center gap-2 px-1">
+            <span class="w-2.5 h-2.5 rounded-full bg-rose-500"></span>
+            <h3 class="text-sm font-extrabold text-slate-900">東京（12/31–01/02 住台東 2 丁目 Airbnb）</h3>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+            <div class="bg-white rounded-2xl border border-emerald-200 p-4 shadow-sm flex flex-col justify-between space-y-3">
+              <div>
+                <div class="flex items-center justify-between gap-2 mb-1.5">
+                  <span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">東京・元旦有開首推</span>
+                  <span class="text-[11px] font-semibold text-slate-500">12/31至20:00｜01/01 09:30–19:00</span>
+                </div>
+                <h4 class="text-sm font-bold text-slate-900">吉池本店（B2F–1F 食料品・精肉）</h4>
+                <p class="text-[11px] text-slate-500 mt-0.5">東京都台東區上野 3-27-12（御徒町站前 1 分，距民宿約 7–8 分）</p>
+                <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">1F 鮮魚生魚片與海鮮極強、<strong>B1 精肉區有黑毛和牛</strong>與熟食便當，打烊前 1–2 小時常有折扣。01/02 恢復正常 09:30–20:00。</p>
+              </div>
+              <div class="flex items-center justify-end gap-1.5 pt-2 border-t border-slate-100">
+                <button type="button" onclick="window.open('https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent('吉池本店 35.707427,139.774267'), '_blank', 'noopener')" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-semibold text-blue-700 bg-blue-50 hover:bg-blue-100 border border-blue-200 transition">Google 導航</button>
+                <button type="button" onclick="focusLocation(35.707427, 139.774267, '吉池本店')" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 transition">在地圖查看</button>
+              </div>
+            </div>
+
+            <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm flex flex-col justify-between space-y-3">
+              <div>
+                <div class="flex items-center justify-between gap-2 mb-1.5">
+                  <span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-rose-50 text-rose-700 border border-rose-200">東京・買和牛首選</span>
+                  <span class="text-[11px] font-semibold text-emerald-700">24 小時營業</span>
+                </div>
+                <h4 class="text-sm font-bold text-slate-900">肉のハナマサ 秋葉原店</h4>
+                <p class="text-[11px] text-slate-500 mt-0.5">東京都台東區秋葉原 4-14（距民宿步行約 600 公尺）</p>
+                <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">肉品專賣超市！常備 A5 黑毛和牛牛排與燒肉片、價格實惠且 24 小時營業，適合買回 Airbnb 自己煎（入住先確認爐具與鍋具）。</p>
+              </div>
+              <div class="flex items-center justify-end gap-1.5 pt-2 border-t border-slate-100">
+                <button type="button" onclick="window.open('https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent('肉のハナマサ 秋葉原店 35.702556,139.773803'), '_blank', 'noopener')" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-semibold text-blue-700 bg-blue-50 hover:bg-blue-100 border border-blue-200 transition">Google 導航</button>
+                <button type="button" onclick="focusLocation(35.702556, 139.773803, '肉のハナマサ 秋葉原店')" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 transition">在地圖查看</button>
+              </div>
+            </div>
+
+            <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm flex flex-col justify-between space-y-3">
+              <div>
+                <div class="flex items-center justify-between gap-2 mb-1.5">
+                  <span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-amber-50 text-amber-800 border border-amber-200">僅 12/31 可逛（01/01–03 休）</span>
+                  <span class="text-[11px] font-semibold text-slate-500">12/31 09:00–20:00</span>
+                </div>
+                <h4 class="text-sm font-bold text-slate-900">Summit 超市 御徒町多慶屋1店</h4>
+                <p class="text-[11px] text-slate-500 mt-0.5">東京都台東區台東 4-12-1（距民宿步行約 4–5 分鐘）</p>
+                <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">離台東 2 丁目民宿最近的大型生鮮超市，B1 熟食麵包、B2 生鮮魚肉與盒裝黑毛和牛；12/31 傍晚 18:00 後適合撿跨年折扣，元旦連休 3 天。</p>
+              </div>
+              <div class="flex items-center justify-end gap-1.5 pt-2 border-t border-slate-100">
+                <button type="button" onclick="window.open('https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent('サミットストア 御徒町TAKEYA1店 35.706884,139.776827'), '_blank', 'noopener')" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-semibold text-blue-700 bg-blue-50 hover:bg-blue-100 border border-blue-200 transition">Google 導航</button>
+                <button type="button" onclick="focusLocation(35.706884, 139.776827, 'Summit 御徒町多慶屋1店')" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 transition">在地圖查看</button>
+              </div>
+            </div>
+
+            <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm flex flex-col justify-between space-y-3">
+              <div>
+                <div class="flex items-center justify-between gap-2 mb-1.5">
+                  <span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-amber-50 text-amber-800 border border-amber-200">僅 12/31 可逛（01/01–03 休）</span>
+                  <span class="text-[11px] font-semibold text-slate-500">12/31 09:00–21:00</span>
+                </div>
+                <h4 class="text-sm font-bold text-slate-900">LIFE 新御徒町店</h4>
+                <p class="text-[11px] text-slate-500 mt-0.5">東京都台東區小島 2-8-7（新御徒町站 A4 出口 2 分，距民宿約 8–10 分）</p>
+                <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">大型綜合生鮮超市，熟食、現烤麵包與小份量黑毛和牛都有；12/31 營業至 21:00，01/01–01/03 公休。</p>
+              </div>
+              <div class="flex items-center justify-end gap-1.5 pt-2 border-t border-slate-100">
+                <button type="button" onclick="window.open('https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent('ライフ新御徒町店 35.705968,139.784594'), '_blank', 'noopener')" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-semibold text-blue-700 bg-blue-50 hover:bg-blue-100 border border-blue-200 transition">Google 導航</button>
+                <button type="button" onclick="focusLocation(35.705968, 139.784594, 'LIFE 新御徒町店')" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 transition">在地圖查看</button>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- TAB 5: CHECKLIST -->
       <div id="tab-checklist" class="tab-panel hidden space-y-4">
         <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-4">
           <div class="flex items-center justify-between">
@@ -635,13 +791,10 @@
         const { data: stopsData, error: stopsErr } = await sb.from('trip_stops').select('*').order('sort_order', { ascending: true });
         if (stopsErr) throw stopsErr;
 
-        const existingIds = new Set((stopsData || []).map(s => s.id));
-        const missingStops = INITIAL_STOPS.filter(s => !existingIds.has(s.id));
-        if (missingStops.length > 0) {
-          const { error: up1 } = await sb.from('trip_stops').upsert(missingStops);
+        if (!stopsData || stopsData.length === 0) {
+          const { error: up1 } = await sb.from('trip_stops').upsert(INITIAL_STOPS);
           if (up1) throw up1;
-          const { data: refreshed } = await sb.from('trip_stops').select('*').order('sort_order', { ascending: true });
-          state.stops = sortStopsChronologically(refreshed || [...(stopsData || []), ...missingStops]);
+          state.stops = JSON.parse(JSON.stringify(INITIAL_STOPS));
         } else {
           state.stops = stopsData;
         }
@@ -1174,20 +1327,24 @@
                       </div>
                     </div>
                   </div>
-                  <div class="flex flex-wrap items-center justify-end gap-1.5 mt-2.5 pt-2 border-t border-slate-100">
-                    <button type="button" onclick="moveStop('${stop.id}', -1)" ${idx === 0 ? 'disabled' : ''} title="上移" class="px-2 py-1 rounded-lg text-xs font-semibold text-slate-500 hover:bg-slate-100 disabled:opacity-30 disabled:pointer-events-none">↑ 上移</button>
-                    <button type="button" onclick="moveStop('${stop.id}', 1)" ${idx === dayStops.length - 1 ? 'disabled' : ''} title="下移" class="px-2 py-1 rounded-lg text-xs font-semibold text-slate-500 hover:bg-slate-100 disabled:opacity-30 disabled:pointer-events-none">↓ 下移</button>
-                    <button type="button" onclick="openEditModal('${stop.id}')" class="px-2 py-1 rounded-lg text-xs text-slate-500 hover:bg-slate-100">編輯</button>
-                    <button type="button" onclick="deleteStop('${stop.id}')" class="px-2 py-1 rounded-lg text-xs text-slate-400 hover:text-rose-600 hover:bg-rose-50">刪除</button>
-                    <button type="button" onclick="openGoogleMapsStop('${stop.id}')" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-semibold text-blue-700 bg-blue-50 hover:bg-blue-100 border border-blue-200 transition">
-                      <i data-lucide="navigation" class="w-3.5 h-3.5"></i>Google 導航
-                    </button>
-                    <button type="button" onclick="focusStopOnMap('${stop.id}', ${stop.lat}, ${stop.lng})" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 transition">
-                      <i data-lucide="map-pin" class="w-3.5 h-3.5"></i>在地圖查看
-                    </button>
-                    <button type="button" onclick="toggleVisited('${stop.id}')" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-semibold transition ${isDone ? 'bg-emerald-600 text-white' : 'bg-white border border-slate-200 text-slate-700 hover:bg-slate-50'}">
-                      <i data-lucide="${isDone ? 'check-circle-2' : 'circle'}" class="w-3.5 h-3.5"></i>${isDone ? '已打卡' : '標記已逛'}
-                    </button>
+                  <div class="flex flex-col sm:flex-row sm:flex-wrap sm:items-center sm:justify-end gap-1.5 mt-2.5 pt-2 border-t border-slate-100">
+                    <div class="flex items-center justify-end gap-1">
+                      <button type="button" onclick="moveStop('${stop.id}', -1)" ${idx === 0 ? 'disabled' : ''} title="上移" class="px-2 py-1 rounded-lg text-xs font-semibold text-slate-500 hover:bg-slate-100 disabled:opacity-30 disabled:pointer-events-none">↑ 上移</button>
+                      <button type="button" onclick="moveStop('${stop.id}', 1)" ${idx === dayStops.length - 1 ? 'disabled' : ''} title="下移" class="px-2 py-1 rounded-lg text-xs font-semibold text-slate-500 hover:bg-slate-100 disabled:opacity-30 disabled:pointer-events-none">↓ 下移</button>
+                      <button type="button" onclick="openEditModal('${stop.id}')" class="px-2 py-1 rounded-lg text-xs text-slate-500 hover:bg-slate-100">編輯</button>
+                      <button type="button" onclick="deleteStop('${stop.id}')" class="px-2 py-1 rounded-lg text-xs text-slate-400 hover:text-rose-600 hover:bg-rose-50">刪除</button>
+                    </div>
+                    <div class="flex items-center justify-end gap-1 sm:gap-1.5 flex-nowrap">
+                      <button type="button" onclick="openGoogleMapsStop('${stop.id}')" class="inline-flex items-center gap-1 px-2 sm:px-2.5 py-1 rounded-lg text-[11px] sm:text-xs font-semibold text-blue-700 bg-blue-50 hover:bg-blue-100 border border-blue-200 transition whitespace-nowrap">
+                        <i data-lucide="navigation" class="w-3 h-3 sm:w-3.5 sm:h-3.5 shrink-0"></i>Google 導航
+                      </button>
+                      <button type="button" onclick="focusStopOnMap('${stop.id}', ${stop.lat}, ${stop.lng})" class="inline-flex items-center gap-1 px-2 sm:px-2.5 py-1 rounded-lg text-[11px] sm:text-xs font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 transition whitespace-nowrap">
+                        <i data-lucide="map-pin" class="w-3 h-3 sm:w-3.5 sm:h-3.5 shrink-0"></i>在地圖查看
+                      </button>
+                      <button type="button" onclick="toggleVisited('${stop.id}')" class="inline-flex items-center gap-1 px-2 sm:px-2.5 py-1 rounded-lg text-[11px] sm:text-xs font-semibold transition whitespace-nowrap ${isDone ? 'bg-emerald-600 text-white' : 'bg-white border border-slate-200 text-slate-700 hover:bg-slate-50'}">
+                        <i data-lucide="${isDone ? 'check-circle-2' : 'circle'}" class="w-3 h-3 sm:w-3.5 sm:h-3.5 shrink-0"></i>${isDone ? '已打卡' : '標記已逛'}
+                      </button>
+                    </div>
                   </div>
                 </div>
               `;
@@ -1302,8 +1459,8 @@
           state.activeTab = btn.dataset.tab;
           document.querySelectorAll('.tab-btn').forEach(b => {
             b.className = b === btn
-              ? 'tab-btn px-2 sm:px-3 py-1.5 rounded-full text-[11px] sm:text-sm font-semibold whitespace-nowrap text-center transition bg-slate-900 text-white'
-              : 'tab-btn px-2 sm:px-3 py-1.5 rounded-full text-[11px] sm:text-sm font-semibold whitespace-nowrap text-center transition text-slate-600 hover:bg-slate-100';
+              ? 'tab-btn px-1.5 sm:px-3 py-1.5 rounded-full text-[11px] sm:text-sm font-semibold whitespace-nowrap text-center transition bg-slate-900 text-white'
+              : 'tab-btn px-1.5 sm:px-3 py-1.5 rounded-full text-[11px] sm:text-sm font-semibold whitespace-nowrap text-center transition text-slate-600 hover:bg-slate-100';
           });
           document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
           document.getElementById(`tab-${state.activeTab}`).classList.remove('hidden');
