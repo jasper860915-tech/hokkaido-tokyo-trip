@@ -290,153 +290,19 @@
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div>
               <h2 class="text-base sm:text-lg font-extrabold text-slate-900">生鮮超市與晚間折扣攻略（含黑毛和牛）</h2>
-              <p class="text-xs text-slate-600 mt-0.5">依札幌、旭川、東京住宿位置整理，皆可買到生鮮熟食與黑毛和牛；晚間關門前 1–2 小時常有 20%～50%（半額）折扣。</p>
+              <p class="text-xs text-slate-600 mt-0.5">依札幌、旭川、東京住宿位置整理，皆可買到生鮮熟食與黑毛和牛；晚間關門前 1–2 小時常有 20%～50%（半額）折扣。支援旅伴即時新增、刪除與共用備註。</p>
             </div>
-            <span class="px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 text-[11px] font-bold">生鮮・熟食・和牛</span>
+            <div class="flex items-center gap-2">
+              <span class="px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 text-[11px] font-bold">生鮮・熟食・和牛</span>
+              <button type="button" onclick="openAddSupermarketModal()" class="px-3 py-1 rounded-lg bg-rose-50 text-rose-600 border border-rose-200 text-xs font-semibold hover:bg-rose-100 transition whitespace-nowrap">＋ 新增超市</button>
+            </div>
           </div>
           <div class="text-xs text-amber-800 bg-amber-50 border border-amber-200 rounded-xl p-3 space-y-1">
             <p><strong>採買提醒：</strong>北海道（札幌／旭川）住飯店無爐具，建議買<strong>和牛熟食便當或炙燒壽司</strong>；東京 Airbnb 若有爐具與鍋子再買生和牛回去煎（生鮮肉品不可帶回台灣）。東京 <strong>01/01 元旦</strong>多數連鎖超市公休，建議優先去<strong>吉池本店</strong>或<strong>肉のハナマサ</strong>。</p>
           </div>
         </div>
 
-        <!-- Sapporo -->
-        <section class="space-y-3">
-          <div class="flex items-center gap-2 px-1">
-            <span class="w-2.5 h-2.5 rounded-full bg-blue-600"></span>
-            <h3 class="text-sm font-extrabold text-slate-900">札幌（12/25–12/27 住琴似 Fine Class）</h3>
-          </div>
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-            <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm flex flex-col justify-between space-y-3">
-              <div>
-                <div class="flex items-center justify-between gap-2 mb-1.5">
-                  <span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-blue-50 text-blue-700 border border-blue-200">札幌・琴似</span>
-                  <span class="text-[11px] font-semibold text-slate-500">08:00–22:00</span>
-                </div>
-                <h4 class="text-sm font-bold text-slate-900">AEON 札幌琴似店（B2F 食品賣場）</h4>
-                <p class="text-[11px] text-slate-500 mt-0.5">札幌市西區琴似 2 条 4-2-2（東西線「琴似站」直結，步行 5–7 分）</p>
-                <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">生魚片、握壽司、北海道水果與北海道產黑毛和牛齊全；通常 <strong>19:30–21:00</strong> 陸續貼出 20%～50%（半額）折扣。飯店無廚房建議主攻熟食與生魚片。</p>
-              </div>
-              <div class="flex items-center justify-end gap-1.5 pt-2 border-t border-slate-100">
-                <button type="button" onclick="window.open('https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent('イオン札幌琴似店 43.07675,141.302949'), '_blank', 'noopener')" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-semibold text-blue-700 bg-blue-50 hover:bg-blue-100 border border-blue-200 transition">Google 導航</button>
-                <button type="button" onclick="focusLocation(43.07675, 141.302949, 'AEON 札幌琴似店')" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 transition">在地圖查看</button>
-              </div>
-            </div>
-
-            <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm flex flex-col justify-between space-y-3">
-              <div>
-                <div class="flex items-center justify-between gap-2 mb-1.5">
-                  <span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-blue-50 text-blue-700 border border-blue-200">札幌・琴似</span>
-                  <span class="text-[11px] font-semibold text-emerald-700">24 小時營業</span>
-                </div>
-                <h4 class="text-sm font-bold text-slate-900">MaxValu 琴似店</h4>
-                <p class="text-[11px] text-slate-500 mt-0.5">札幌市西區琴似 2 条 4-1-8（AEON 琴似旁）</p>
-                <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">24 小時營業！12/26 晚上逛完狸小路搭末班地鐵回來，也能順路買草莓、北海道鮮奶、黑毛和牛或打折宵夜。</p>
-              </div>
-              <div class="flex items-center justify-end gap-1.5 pt-2 border-t border-slate-100">
-                <button type="button" onclick="window.open('https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent('マックスバリュ琴似店 43.077008,141.30344'), '_blank', 'noopener')" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-semibold text-blue-700 bg-blue-50 hover:bg-blue-100 border border-blue-200 transition">Google 導航</button>
-                <button type="button" onclick="focusLocation(43.077008, 141.30344, 'MaxValu 琴似店')" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 transition">在地圖查看</button>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <!-- Asahikawa -->
-        <section class="space-y-3">
-          <div class="flex items-center gap-2 px-1">
-            <span class="w-2.5 h-2.5 rounded-full bg-amber-500"></span>
-            <h3 class="text-sm font-extrabold text-slate-900">旭川（12/27–12/31 住 JR INN Asahikawa）</h3>
-          </div>
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-            <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm flex flex-col justify-between space-y-3">
-              <div>
-                <div class="flex items-center justify-between gap-2 mb-1.5">
-                  <span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-amber-50 text-amber-700 border border-amber-200">旭川・站前直結</span>
-                  <span class="text-[11px] font-semibold text-slate-500">08:00–22:00</span>
-                </div>
-                <h4 class="text-sm font-bold text-slate-900">AEON 旭川駅前店（直營食品賣場）</h4>
-                <p class="text-[11px] text-slate-500 mt-0.5">旭川市宮下通 7-2-5（與 JR INN 同一棟樓下，免吹雪）</p>
-                <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">看企鵝或滑雪回飯店直接下樓就能逛！約 <strong>19:30–21:30</strong> 最容易撿到半額壽司、烤串、水果與北海道產黑毛和牛（住飯店建議買和牛熟食便當）。</p>
-              </div>
-              <div class="flex items-center justify-end gap-1.5 pt-2 border-t border-slate-100">
-                <button type="button" onclick="window.open('https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent('イオン旭川駅前店 43.763641,142.3573389'), '_blank', 'noopener')" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-semibold text-blue-700 bg-blue-50 hover:bg-blue-100 border border-blue-200 transition">Google 導航</button>
-                <button type="button" onclick="focusLocation(43.763641, 142.3573389, 'AEON 旭川駅前店')" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 transition">在地圖查看</button>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <!-- Tokyo -->
-        <section class="space-y-3">
-          <div class="flex items-center gap-2 px-1">
-            <span class="w-2.5 h-2.5 rounded-full bg-rose-500"></span>
-            <h3 class="text-sm font-extrabold text-slate-900">東京（12/31–01/02 住台東 2 丁目 Airbnb）</h3>
-          </div>
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-            <div class="bg-white rounded-2xl border border-emerald-200 p-4 shadow-sm flex flex-col justify-between space-y-3">
-              <div>
-                <div class="flex items-center justify-between gap-2 mb-1.5">
-                  <span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">東京・元旦有開首推</span>
-                  <span class="text-[11px] font-semibold text-slate-500">12/31至20:00｜01/01 09:30–19:00</span>
-                </div>
-                <h4 class="text-sm font-bold text-slate-900">吉池本店（B2F–1F 食料品・精肉）</h4>
-                <p class="text-[11px] text-slate-500 mt-0.5">東京都台東區上野 3-27-12（御徒町站前 1 分，距民宿約 7–8 分）</p>
-                <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">1F 鮮魚生魚片與海鮮極強、<strong>B1 精肉區有黑毛和牛</strong>與熟食便當，打烊前 1–2 小時常有折扣。01/02 恢復正常 09:30–20:00。</p>
-              </div>
-              <div class="flex items-center justify-end gap-1.5 pt-2 border-t border-slate-100">
-                <button type="button" onclick="window.open('https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent('吉池本店 35.707427,139.774267'), '_blank', 'noopener')" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-semibold text-blue-700 bg-blue-50 hover:bg-blue-100 border border-blue-200 transition">Google 導航</button>
-                <button type="button" onclick="focusLocation(35.707427, 139.774267, '吉池本店')" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 transition">在地圖查看</button>
-              </div>
-            </div>
-
-            <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm flex flex-col justify-between space-y-3">
-              <div>
-                <div class="flex items-center justify-between gap-2 mb-1.5">
-                  <span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-rose-50 text-rose-700 border border-rose-200">東京・買和牛首選</span>
-                  <span class="text-[11px] font-semibold text-emerald-700">24 小時營業</span>
-                </div>
-                <h4 class="text-sm font-bold text-slate-900">肉のハナマサ 秋葉原店</h4>
-                <p class="text-[11px] text-slate-500 mt-0.5">東京都台東區秋葉原 4-14（距民宿步行約 600 公尺）</p>
-                <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">肉品專賣超市！常備 A5 黑毛和牛牛排與燒肉片、價格實惠且 24 小時營業，適合買回 Airbnb 自己煎（入住先確認爐具與鍋具）。</p>
-              </div>
-              <div class="flex items-center justify-end gap-1.5 pt-2 border-t border-slate-100">
-                <button type="button" onclick="window.open('https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent('肉のハナマサ 秋葉原店 35.702556,139.773803'), '_blank', 'noopener')" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-semibold text-blue-700 bg-blue-50 hover:bg-blue-100 border border-blue-200 transition">Google 導航</button>
-                <button type="button" onclick="focusLocation(35.702556, 139.773803, '肉のハナマサ 秋葉原店')" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 transition">在地圖查看</button>
-              </div>
-            </div>
-
-            <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm flex flex-col justify-between space-y-3">
-              <div>
-                <div class="flex items-center justify-between gap-2 mb-1.5">
-                  <span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-amber-50 text-amber-800 border border-amber-200">僅 12/31 可逛（01/01–03 休）</span>
-                  <span class="text-[11px] font-semibold text-slate-500">12/31 09:00–20:00</span>
-                </div>
-                <h4 class="text-sm font-bold text-slate-900">Summit 超市 御徒町多慶屋1店</h4>
-                <p class="text-[11px] text-slate-500 mt-0.5">東京都台東區台東 4-12-1（距民宿步行約 4–5 分鐘）</p>
-                <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">離台東 2 丁目民宿最近的大型生鮮超市，B1 熟食麵包、B2 生鮮魚肉與盒裝黑毛和牛；12/31 傍晚 18:00 後適合撿跨年折扣，元旦連休 3 天。</p>
-              </div>
-              <div class="flex items-center justify-end gap-1.5 pt-2 border-t border-slate-100">
-                <button type="button" onclick="window.open('https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent('サミットストア 御徒町TAKEYA1店 35.706884,139.776827'), '_blank', 'noopener')" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-semibold text-blue-700 bg-blue-50 hover:bg-blue-100 border border-blue-200 transition">Google 導航</button>
-                <button type="button" onclick="focusLocation(35.706884, 139.776827, 'Summit 御徒町多慶屋1店')" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 transition">在地圖查看</button>
-              </div>
-            </div>
-
-            <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm flex flex-col justify-between space-y-3">
-              <div>
-                <div class="flex items-center justify-between gap-2 mb-1.5">
-                  <span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-amber-50 text-amber-800 border border-amber-200">僅 12/31 可逛（01/01–03 休）</span>
-                  <span class="text-[11px] font-semibold text-slate-500">12/31 09:00–21:00</span>
-                </div>
-                <h4 class="text-sm font-bold text-slate-900">LIFE 新御徒町店</h4>
-                <p class="text-[11px] text-slate-500 mt-0.5">東京都台東區小島 2-8-7（新御徒町站 A4 出口 2 分，距民宿約 8–10 分）</p>
-                <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">大型綜合生鮮超市，熟食、現烤麵包與小份量黑毛和牛都有；12/31 營業至 21:00，01/01–01/03 公休。</p>
-              </div>
-              <div class="flex items-center justify-end gap-1.5 pt-2 border-t border-slate-100">
-                <button type="button" onclick="window.open('https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent('ライフ新御徒町店 35.705968,139.784594'), '_blank', 'noopener')" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-semibold text-blue-700 bg-blue-50 hover:bg-blue-100 border border-blue-200 transition">Google 導航</button>
-                <button type="button" onclick="focusLocation(35.705968, 139.784594, 'LIFE 新御徒町店')" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 transition">在地圖查看</button>
-              </div>
-            </div>
-          </div>
-        </section>
+        <div id="supermarketsContainer" class="space-y-5"></div>
       </div>
 
       <!-- TAB 5: CHECKLIST -->
@@ -552,6 +418,61 @@
       <div class="flex justify-end gap-2 pt-2">
         <button type="button" onclick="closeStopModal()" class="px-4 py-2 rounded-xl border border-slate-200 text-xs font-semibold text-slate-600 hover:bg-slate-50">取消</button>
         <button type="button" onclick="saveStopFromModal()" class="px-4 py-2 rounded-xl bg-rose-500 text-white text-xs font-semibold hover:bg-rose-600">儲存並同步</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Add / Edit Supermarket Modal -->
+  <div id="supermarketModal" class="fixed inset-0 z-50 hidden bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl border border-slate-200 shadow-xl w-full max-w-md max-h-[90vh] overflow-y-auto p-5 space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 id="supermarketModalTitle" class="text-base font-bold text-slate-900">新增超市</h3>
+        <button type="button" onclick="closeSupermarketModal()" class="text-slate-400 hover:text-slate-600 text-sm font-bold px-2 py-1">✕</button>
+      </div>
+      <div class="space-y-3 text-sm">
+        <input type="hidden" id="modalSmId" />
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-1">區域</label>
+            <select id="modalSmRegion" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm bg-white">
+              <option value="sapporo">札幌（12/25–12/27）</option>
+              <option value="asahikawa">旭川（12/27–12/31）</option>
+              <option value="tokyo">東京（12/31–01/02）</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-1">營業時間</label>
+            <input id="modalSmHours" type="text" placeholder="例如 08:00–22:00" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm" />
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-600 mb-1">超市名稱</label>
+          <input id="modalSmName" type="text" placeholder="例如 業務超市 秋葉原店" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-600 mb-1">標籤（選填）</label>
+          <input id="modalSmBadge" type="text" placeholder="例如 東京・買和牛首選（留空則依區域自動帶入）" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-600 mb-1">地址／位置說明（選填）</label>
+          <input id="modalSmAddress" type="text" placeholder="例如 東京都台東區…（距民宿步行 5 分）" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-600 mb-1">Google 地圖連結或座標（選填）</label>
+          <input id="modalSmMapInput" type="text" placeholder="貼上 Google Maps 網址，或輸入 35.7074, 139.7742" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-600 mb-1">超市攻略／特色說明（選填）</label>
+          <textarea id="modalSmNote" rows="2" placeholder="折扣時段、必買和牛、熟食或公休提醒..." class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm"></textarea>
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-600 mb-1">旅伴共用備註（選填）</label>
+          <input id="modalSmPartnerNote" type="text" placeholder="例如：想買草莓跟和牛回民宿煎！" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm" />
+        </div>
+      </div>
+      <div class="flex justify-end gap-2 pt-2">
+        <button type="button" onclick="closeSupermarketModal()" class="px-4 py-2 rounded-xl border border-slate-200 text-xs font-semibold text-slate-600 hover:bg-slate-50">取消</button>
+        <button type="button" onclick="saveSupermarketFromModal()" class="px-4 py-2 rounded-xl bg-rose-500 text-white text-xs font-semibold hover:bg-rose-600">儲存並同步</button>
       </div>
     </div>
   </div>
@@ -741,6 +662,120 @@
       { id: 'c6', text: '預先購買 01/02 京成上野 → 成田機場 Skyliner 車票', done: false }
     ];
 
+    const SUPERMARKET_REGIONS = [
+      { id: 'sapporo', label: '札幌（12/25–12/27 住琴似 Fine Class）', shortLabel: '札幌', dotClass: 'bg-blue-600', defaultTone: 'blue', defaultBadge: '札幌・超市', defaultLat: 43.07675, defaultLng: 141.302949 },
+      { id: 'asahikawa', label: '旭川（12/27–12/31 住 JR INN Asahikawa）', shortLabel: '旭川', dotClass: 'bg-amber-500', defaultTone: 'amber', defaultBadge: '旭川・超市', defaultLat: 43.763641, defaultLng: 142.3573389 },
+      { id: 'tokyo', label: '東京（12/31–01/02 住台東 2 丁目 Airbnb）', shortLabel: '東京', dotClass: 'bg-rose-500', defaultTone: 'rose', defaultBadge: '東京・超市', defaultLat: 35.702935, defaultLng: 139.777010 }
+    ];
+
+    const INITIAL_SUPERMARKETS = [
+      {
+        id: 'sm-aeon-kotoni',
+        region: 'sapporo',
+        sort_order: 1,
+        badge: '札幌・琴似',
+        badge_tone: 'blue',
+        name: 'AEON 札幌琴似店（B2F 食品賣場）',
+        address: '札幌市西區琴似 2 条 4-2-2（東西線「琴似站」直結，步行 5–7 分）',
+        hours: '08:00–22:00',
+        note: '生魚片、握壽司、北海道水果與北海道產黑毛和牛齊全；通常 19:30–21:00 陸續貼出 20%～50%（半額）折扣。飯店無廚房建議主攻熟食與生魚片。',
+        partner_note: '',
+        map_query: 'イオン札幌琴似店 43.07675,141.302949',
+        lat: 43.07675,
+        lng: 141.302949
+      },
+      {
+        id: 'sm-maxvalu-kotoni',
+        region: 'sapporo',
+        sort_order: 2,
+        badge: '札幌・琴似',
+        badge_tone: 'blue',
+        name: 'MaxValu 琴似店',
+        address: '札幌市西區琴似 2 条 4-1-8（AEON 琴似旁）',
+        hours: '24 小時營業',
+        note: '24 小時營業！12/26 晚上逛完狸小路搭末班地鐵回來，也能順路買草莓、北海道鮮奶、黑毛和牛或打折宵夜。',
+        partner_note: '',
+        map_query: 'マックスバリュ琴似店 43.077008,141.30344',
+        lat: 43.077008,
+        lng: 141.30344
+      },
+      {
+        id: 'sm-aeon-asahikawa',
+        region: 'asahikawa',
+        sort_order: 1,
+        badge: '旭川・站前直結',
+        badge_tone: 'amber',
+        name: 'AEON 旭川駅前店（直營食品賣場）',
+        address: '旭川市宮下通 7-2-5（與 JR INN 同一棟樓下，免吹雪）',
+        hours: '08:00–22:00',
+        note: '看企鵝或滑雪回飯店直接下樓就能逛！約 19:30–21:30 最容易撿到半額壽司、烤串、水果與北海道產黑毛和牛（住飯店建議買和牛熟食便當）。',
+        partner_note: '',
+        map_query: 'イオン旭川駅前店 43.763641,142.3573389',
+        lat: 43.763641,
+        lng: 142.3573389
+      },
+      {
+        id: 'sm-yoshiike',
+        region: 'tokyo',
+        sort_order: 1,
+        badge: '東京・元旦有開首推',
+        badge_tone: 'emerald',
+        name: '吉池本店（B2F–1F 食料品・精肉）',
+        address: '東京都台東區上野 3-27-12（御徒町站前 1 分，距民宿約 7–8 分）',
+        hours: '12/31至20:00｜01/01 09:30–19:00',
+        note: '1F 鮮魚生魚片與海鮮極強、B1 精肉區有黑毛和牛與熟食便當，打烊前 1–2 小時常有折扣。01/02 恢復正常 09:30–20:00。',
+        partner_note: '',
+        map_query: '吉池本店 35.707427,139.774267',
+        lat: 35.707427,
+        lng: 139.774267
+      },
+      {
+        id: 'sm-hanamasa-akiba',
+        region: 'tokyo',
+        sort_order: 2,
+        badge: '東京・買和牛首選',
+        badge_tone: 'rose',
+        name: '肉のハナマサ 秋葉原店',
+        address: '東京都台東區秋葉原 4-14（距民宿步行約 600 公尺）',
+        hours: '24 小時營業',
+        note: '肉品專賣超市！常備 A5 黑毛和牛牛排與燒肉片、價格實惠且 24 小時營業，適合買回 Airbnb 自己煎（入住先確認爐具與鍋具）。',
+        partner_note: '',
+        map_query: '肉のハナマサ 秋葉原店 35.702556,139.773803',
+        lat: 35.702556,
+        lng: 139.773803
+      },
+      {
+        id: 'sm-summit-okachimachi',
+        region: 'tokyo',
+        sort_order: 3,
+        badge: '僅 12/31 可逛（01/01–03 休）',
+        badge_tone: 'amber',
+        name: 'Summit 超市 御徒町多慶屋1店',
+        address: '東京都台東區台東 4-12-1（距民宿步行約 4–5 分鐘）',
+        hours: '12/31 09:00–20:00',
+        note: '離台東 2 丁目民宿最近的大型生鮮超市，B1 熟食麵包、B2 生鮮魚肉與盒裝黑毛和牛；12/31 傍晚 18:00 後適合撿跨年折扣，元旦連休 3 天。',
+        partner_note: '',
+        map_query: 'サミットストア 御徒町TAKEYA1店 35.706884,139.776827',
+        lat: 35.706884,
+        lng: 139.776827
+      },
+      {
+        id: 'sm-life-shinokachimachi',
+        region: 'tokyo',
+        sort_order: 4,
+        badge: '僅 12/31 可逛（01/01–03 休）',
+        badge_tone: 'amber',
+        name: 'LIFE 新御徒町店',
+        address: '東京都台東區小島 2-8-7（新御徒町站 A4 出口 2 分，距民宿約 8–10 分）',
+        hours: '12/31 09:00–21:00',
+        note: '大型綜合生鮮超市，熟食、現烤麵包與小份量黑毛和牛都有；12/31 營業至 21:00，01/01–01/03 公休。',
+        partner_note: '',
+        map_query: 'ライフ新御徒町店 35.705968,139.784594',
+        lat: 35.705968,
+        lng: 139.784594
+      }
+    ];
+
     let sb = null;
     const isSupabaseConfigured = SUPABASE_URL.startsWith('https://') && SUPABASE_ANON_KEY.length > 20 && SUPABASE_ANON_KEY !== 'YOUR_SUPABASE_ANON_KEY';
 
@@ -752,6 +787,7 @@
       placeQuery: '',
       stops: JSON.parse(JSON.stringify(INITIAL_STOPS)),
       checklist: JSON.parse(JSON.stringify(INITIAL_CHECKLIST)),
+      supermarkets: JSON.parse(JSON.stringify(INITIAL_SUPERMARKETS)),
       mobileShowMap: false
     };
 
@@ -762,12 +798,23 @@
       setTimeout(() => el.classList.add('hidden'), 2400);
     }
 
+    function escapeHtml(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
     function loadLocalFallback() {
       try {
         const s = localStorage.getItem('jp_trip_stops_v2');
         if (s) state.stops = JSON.parse(s);
         const c = localStorage.getItem('jp_trip_checklist_v2');
         if (c) state.checklist = JSON.parse(c);
+        const sm = localStorage.getItem('jp_trip_supermarkets_v1');
+        if (sm) state.supermarkets = JSON.parse(sm);
       } catch (e) {}
     }
 
@@ -775,6 +822,7 @@
       try {
         localStorage.setItem('jp_trip_stops_v2', JSON.stringify(state.stops));
         localStorage.setItem('jp_trip_checklist_v2', JSON.stringify(state.checklist));
+        localStorage.setItem('jp_trip_supermarkets_v1', JSON.stringify(state.supermarkets));
       } catch (e) {}
     }
 
@@ -810,6 +858,21 @@
           state.checklist = checkData;
         }
 
+        const { data: smData, error: smErr } = await sb
+          .from('trip_supermarkets')
+          .select('*')
+          .order('sort_order', { ascending: true })
+          .order('created_at', { ascending: true });
+        if (smErr) throw smErr;
+
+        if (!smData || smData.length === 0) {
+          const { error: up3 } = await sb.from('trip_supermarkets').upsert(INITIAL_SUPERMARKETS);
+          if (up3) throw up3;
+          state.supermarkets = JSON.parse(JSON.stringify(INITIAL_SUPERMARKETS));
+        } else {
+          state.supermarkets = smData;
+        }
+
         badge.textContent = '🟢 雲端即時同步中';
         badge.className = 'inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200 shrink-0';
 
@@ -830,6 +893,17 @@
             if (data) {
               state.checklist = data;
               renderChecklist();
+            }
+          })
+          .on('postgres_changes', { event: '*', schema: 'public', table: 'trip_supermarkets' }, async () => {
+            const { data } = await sb
+              .from('trip_supermarkets')
+              .select('*')
+              .order('sort_order', { ascending: true })
+              .order('created_at', { ascending: true });
+            if (data) {
+              state.supermarkets = data;
+              renderSupermarkets();
             }
           })
           .subscribe();
@@ -1435,6 +1509,267 @@
       else saveLocalFallback();
     }
 
+    function getSupermarketBadgeClass(tone, regionId) {
+      const region = SUPERMARKET_REGIONS.find(r => r.id === regionId);
+      const t = tone || (region ? region.defaultTone : 'blue');
+      if (t === 'emerald') return 'bg-emerald-50 text-emerald-700 border-emerald-200';
+      if (t === 'rose') return 'bg-rose-50 text-rose-700 border-rose-200';
+      if (t === 'amber') return 'bg-amber-50 text-amber-800 border-amber-200';
+      return 'bg-blue-50 text-blue-700 border-blue-200';
+    }
+
+    function openGoogleMapsSupermarket(smId) {
+      const sm = state.supermarkets.find(x => x.id === smId);
+      if (!sm) return;
+      const region = SUPERMARKET_REGIONS.find(r => r.id === sm.region);
+      let queryStr = (sm.map_query || '').trim();
+      if (!queryStr) {
+        if (sm.lat != null && sm.lng != null) {
+          queryStr = `${sm.name || ''} ${sm.lat},${sm.lng}`.trim();
+        } else {
+          const hint = region ? ' ' + region.shortLabel : '';
+          queryStr = `${sm.name || ''}${hint}`.trim();
+        }
+      }
+      window.open('https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(queryStr), '_blank', 'noopener');
+    }
+
+    function renderSupermarkets() {
+      const container = document.getElementById('supermarketsContainer');
+      if (!container) return;
+
+      container.innerHTML = SUPERMARKET_REGIONS.map(region => {
+        const items = state.supermarkets.filter(sm => sm.region === region.id);
+        const cardsHtml = items.length > 0
+          ? items.map(sm => {
+              const isHighlight = sm.badge_tone === 'emerald';
+              const is24h = (sm.hours || '').includes('24 小時') || (sm.hours || '').includes('24H');
+              const hasCoords = sm.lat != null && sm.lng != null && !isNaN(Number(sm.lat)) && !isNaN(Number(sm.lng));
+              const safeTitle = escapeHtml(sm.name || '').replace(/&#39;/g, "\\'");
+              return `
+                <div class="bg-white rounded-2xl border ${isHighlight ? 'border-emerald-200' : 'border-slate-200'} p-4 shadow-sm flex flex-col justify-between space-y-3">
+                  <div>
+                    <div class="flex items-center justify-between gap-2 mb-1.5">
+                      <span class="px-2 py-0.5 rounded-full text-[11px] font-bold border ${getSupermarketBadgeClass(sm.badge_tone, sm.region)}">${escapeHtml(sm.badge || region.defaultBadge)}</span>
+                      <span class="text-[11px] font-semibold ${is24h ? 'text-emerald-700' : 'text-slate-500'}">${escapeHtml(sm.hours || '')}</span>
+                    </div>
+                    <h4 class="text-sm font-bold text-slate-900">${escapeHtml(sm.name || '')}</h4>
+                    ${sm.address ? `<p class="text-[11px] text-slate-500 mt-0.5">${escapeHtml(sm.address)}</p>` : ''}
+                    ${sm.note ? `<p class="text-xs text-slate-600 mt-1.5 leading-relaxed">${escapeHtml(sm.note)}</p>` : ''}
+                    <div class="mt-2.5 flex items-center gap-1.5">
+                      <input id="smnote_${escapeHtml(sm.id)}" type="text" value="${escapeHtml(sm.partner_note || '')}" onkeydown="if(event.key==='Enter') saveSupermarketNote('${escapeHtml(sm.id)}')" placeholder="寫下旅伴共用備註（例如：要買和牛、草莓！）" class="flex-1 min-w-0 px-2.5 py-1.5 rounded-lg border border-slate-200 bg-slate-50 text-xs focus:outline-none focus:ring-1 focus:ring-rose-400" />
+                      <button type="button" onclick="saveSupermarketNote('${escapeHtml(sm.id)}')" class="px-2.5 py-1.5 rounded-lg bg-slate-800 text-white text-[11px] font-semibold hover:bg-slate-700 shrink-0">儲存備註</button>
+                    </div>
+                  </div>
+                  <div class="flex flex-wrap items-center justify-between gap-1.5 pt-2 border-t border-slate-100">
+                    <div class="flex items-center gap-1">
+                      <button type="button" onclick="openEditSupermarketModal('${escapeHtml(sm.id)}')" class="px-2 py-1 rounded-lg text-xs text-slate-500 hover:bg-slate-100">編輯</button>
+                      <button type="button" onclick="deleteSupermarket('${escapeHtml(sm.id)}')" class="px-2 py-1 rounded-lg text-xs text-slate-400 hover:text-rose-600 hover:bg-rose-50">刪除</button>
+                    </div>
+                    <div class="flex items-center justify-end gap-1.5 flex-nowrap">
+                      <button type="button" onclick="openGoogleMapsSupermarket('${escapeHtml(sm.id)}')" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-semibold text-blue-700 bg-blue-50 hover:bg-blue-100 border border-blue-200 transition whitespace-nowrap">Google 導航</button>
+                      ${hasCoords ? `<button type="button" onclick="focusLocation(${Number(sm.lat)}, ${Number(sm.lng)}, '${safeTitle}')" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 transition whitespace-nowrap">在地圖查看</button>` : ''}
+                    </div>
+                  </div>
+                </div>
+              `;
+            }).join('')
+          : `<div class="col-span-full rounded-2xl border border-dashed border-slate-300 bg-white/70 p-4 text-center text-xs text-slate-500">目前尚無此區域的超市，點擊右上角「＋ 新增」即可加入。</div>`;
+
+        return `
+          <section class="space-y-3">
+            <div class="flex items-center justify-between gap-2 px-1">
+              <div class="flex items-center gap-2 min-w-0">
+                <span class="w-2.5 h-2.5 rounded-full ${region.dotClass} shrink-0"></span>
+                <h3 class="text-sm font-extrabold text-slate-900 truncate">${region.label}</h3>
+              </div>
+              <button type="button" onclick="openAddSupermarketModal('${region.id}')" class="px-2.5 py-1 rounded-lg bg-white text-slate-700 border border-slate-200 text-xs font-semibold hover:bg-slate-50 transition shrink-0">＋ 新增</button>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+              ${cardsHtml}
+            </div>
+          </section>
+        `;
+      }).join('');
+    }
+
+    function openAddSupermarketModal(defaultRegion) {
+      document.getElementById('supermarketModalTitle').textContent = '新增超市';
+      document.getElementById('modalSmId').value = '';
+      document.getElementById('modalSmRegion').value = defaultRegion || 'tokyo';
+      document.getElementById('modalSmHours').value = '';
+      document.getElementById('modalSmName').value = '';
+      document.getElementById('modalSmBadge').value = '';
+      document.getElementById('modalSmAddress').value = '';
+      document.getElementById('modalSmMapInput').value = '';
+      document.getElementById('modalSmNote').value = '';
+      document.getElementById('modalSmPartnerNote').value = '';
+      document.getElementById('supermarketModal').classList.remove('hidden');
+    }
+
+    function openEditSupermarketModal(smId) {
+      const sm = state.supermarkets.find(x => x.id === smId);
+      if (!sm) return;
+      document.getElementById('supermarketModalTitle').textContent = '編輯超市';
+      document.getElementById('modalSmId').value = sm.id;
+      document.getElementById('modalSmRegion').value = sm.region || 'tokyo';
+      document.getElementById('modalSmHours').value = sm.hours || '';
+      document.getElementById('modalSmName').value = sm.name || '';
+      document.getElementById('modalSmBadge').value = sm.badge || '';
+      document.getElementById('modalSmAddress').value = sm.address || '';
+      document.getElementById('modalSmMapInput').value = (sm.lat != null && sm.lng != null) ? `${sm.lat}, ${sm.lng}` : '';
+      document.getElementById('modalSmNote').value = sm.note || '';
+      document.getElementById('modalSmPartnerNote').value = sm.partner_note || '';
+      document.getElementById('supermarketModal').classList.remove('hidden');
+    }
+
+    function closeSupermarketModal() {
+      document.getElementById('supermarketModal').classList.add('hidden');
+    }
+
+    async function saveSupermarketFromModal() {
+      const smId = document.getElementById('modalSmId').value;
+      const regionId = document.getElementById('modalSmRegion').value;
+      const hours = document.getElementById('modalSmHours').value.trim();
+      const name = document.getElementById('modalSmName').value.trim();
+      const badgeInput = document.getElementById('modalSmBadge').value.trim();
+      const address = document.getElementById('modalSmAddress').value.trim();
+      const mapRaw = document.getElementById('modalSmMapInput').value.trim();
+      const note = document.getElementById('modalSmNote').value.trim();
+      const partner_note = document.getElementById('modalSmPartnerNote').value.trim();
+
+      if (!name) return showToast('請輸入超市名稱');
+
+      const parsedCoords = parseGoogleMapsCoords(mapRaw);
+      if (mapRaw && !parsedCoords) {
+        return showToast('無法辨識座標格式，請貼上含經緯度的 Google Maps 網址或「緯度, 經度」');
+      }
+
+      const regionMeta = SUPERMARKET_REGIONS.find(r => r.id === regionId) || SUPERMARKET_REGIONS[2];
+      const badge = badgeInput || regionMeta.defaultBadge;
+
+      if (smId) {
+        const sm = state.supermarkets.find(x => x.id === smId);
+        if (sm) {
+          const regionChanged = sm.region !== regionId;
+          sm.region = regionId;
+          sm.hours = hours;
+          sm.name = name;
+          sm.badge = badge;
+          if (regionChanged && !sm.badge_tone) sm.badge_tone = regionMeta.defaultTone;
+          sm.address = address;
+          sm.note = note;
+          sm.partner_note = partner_note;
+          if (parsedCoords) {
+            sm.lat = parsedCoords.lat;
+            sm.lng = parsedCoords.lng;
+            sm.map_query = `${name} ${parsedCoords.lat},${parsedCoords.lng}`;
+          } else if (!sm.map_query) {
+            sm.map_query = `${name} ${regionMeta.shortLabel}`;
+          }
+          if (sb) {
+            const { error } = await sb.from('trip_supermarkets').update({
+              region: sm.region,
+              badge: sm.badge,
+              badge_tone: sm.badge_tone || regionMeta.defaultTone,
+              name: sm.name,
+              address: sm.address,
+              hours: sm.hours,
+              note: sm.note,
+              partner_note: sm.partner_note,
+              map_query: sm.map_query || '',
+              lat: sm.lat,
+              lng: sm.lng,
+              updated_at: new Date().toISOString()
+            }).eq('id', smId);
+            if (error) {
+              console.error('Update supermarket error:', error);
+              return showToast('同步失敗：' + error.message);
+            }
+          } else {
+            saveLocalFallback();
+          }
+        }
+      } else {
+        const regionItems = state.supermarkets.filter(x => x.region === regionId);
+        const maxOrder = regionItems.reduce((m, x) => Math.max(m, x.sort_order || 0), 0);
+        const lat = parsedCoords ? parsedCoords.lat : regionMeta.defaultLat;
+        const lng = parsedCoords ? parsedCoords.lng : regionMeta.defaultLng;
+        const newSm = {
+          id: 'sm_' + Date.now(),
+          region: regionId,
+          sort_order: maxOrder + 1,
+          badge,
+          badge_tone: regionMeta.defaultTone,
+          name,
+          address,
+          hours,
+          note,
+          partner_note,
+          map_query: parsedCoords ? `${name} ${parsedCoords.lat},${parsedCoords.lng}` : `${name} ${regionMeta.shortLabel}`,
+          lat,
+          lng
+        };
+        state.supermarkets.push(newSm);
+        if (sb) {
+          const { error } = await sb.from('trip_supermarkets').insert(newSm);
+          if (error) {
+            console.error('Insert supermarket error:', error);
+            state.supermarkets = state.supermarkets.filter(x => x.id !== newSm.id);
+            return showToast('新增失敗：' + error.message);
+          }
+        } else {
+          saveLocalFallback();
+        }
+      }
+
+      closeSupermarketModal();
+      renderSupermarkets();
+      showToast(sb ? '超市已更新並同步至雲端' : '超市已更新（本機模式）');
+    }
+
+    async function saveSupermarketNote(smId) {
+      const input = document.getElementById(`smnote_${smId}`);
+      if (!input) return;
+      const val = input.value.trim();
+      const target = state.supermarkets.find(s => s.id === smId);
+      if (!target) return;
+      target.partner_note = val;
+      if (sb) {
+        const { error } = await sb.from('trip_supermarkets').update({ partner_note: val, updated_at: new Date().toISOString() }).eq('id', smId);
+        if (error) {
+          console.error('Save supermarket note error:', error);
+          return showToast('備註同步失敗：' + error.message);
+        }
+        showToast('超市備註已同步至雲端');
+      } else {
+        saveLocalFallback();
+        showToast('超市備註已儲存（本機模式）');
+      }
+    }
+
+    async function deleteSupermarket(smId) {
+      const target = state.supermarkets.find(s => s.id === smId);
+      if (!target) return;
+      if (!confirm(`確定要刪除「${target.name}」嗎？`)) return;
+      const backup = [...state.supermarkets];
+      state.supermarkets = state.supermarkets.filter(s => s.id !== smId);
+      renderSupermarkets();
+      if (sb) {
+        const { error } = await sb.from('trip_supermarkets').delete().eq('id', smId);
+        if (error) {
+          console.error('Delete supermarket error:', error);
+          state.supermarkets = backup;
+          renderSupermarkets();
+          return showToast('刪除失敗：' + error.message);
+        }
+        showToast('已從雲端移除超市');
+      } else {
+        saveLocalFallback();
+        showToast('已移除超市');
+      }
+    }
+
     function toggleMobileMap(forceShow) {
       state.mobileShowMap = typeof forceShow === 'boolean' ? forceShow : !state.mobileShowMap;
       const leftPane = document.getElementById('leftPane');
@@ -1520,6 +1855,7 @@
       updateVisitedBadge();
       renderItinerary();
       renderPlacesDirectory();
+      renderSupermarkets();
       renderChecklist();
       initMap();
       if (window.lucide) lucide.createIcons();
