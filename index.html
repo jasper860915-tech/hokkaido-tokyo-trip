@@ -355,7 +355,7 @@
 
   <!-- Add / Edit Stop Modal -->
   <div id="stopModal" class="fixed inset-0 z-50 hidden bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="bg-white rounded-2xl border border-slate-200 shadow-xl w-full max-w-md p-5 space-y-4">
+    <div class="bg-white rounded-2xl border border-slate-200 shadow-xl w-full max-w-md max-h-[90vh] overflow-y-auto p-5 space-y-4">
       <div class="flex items-center justify-between">
         <h3 id="stopModalTitle" class="text-base font-bold text-slate-900">新增行程景點</h3>
         <button type="button" onclick="closeStopModal()" class="text-slate-400 hover:text-slate-600 text-sm font-bold px-2 py-1">✕</button>
@@ -369,6 +369,12 @@
             <input id="modalStopTime" type="text" placeholder="例如 14:30" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm" />
           </div>
           <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-1">當日順位</label>
+            <select id="modalStopOrder" class="w-full px-3 py-2 rounded-xl border border-blue-300 bg-blue-50/40 text-sm font-semibold text-slate-800"></select>
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
             <label class="block text-xs font-semibold text-slate-600 mb-1">分類</label>
             <select id="modalStopCat" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm bg-white">
               <option value="claw">夾娃娃機</option>
@@ -380,6 +386,10 @@
               <option value="spot">景點／交通</option>
             </select>
           </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-1">營業時間</label>
+            <input id="modalStopHours" type="text" placeholder="例如 10:00–20:00" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm" />
+          </div>
         </div>
         <label class="flex items-center gap-2 px-3 py-2 rounded-xl bg-slate-100 border border-dashed border-slate-300 cursor-pointer select-none">
           <input id="modalStopIsBackup" type="checkbox" class="w-4 h-4 accent-slate-600 rounded" />
@@ -388,10 +398,6 @@
         <div>
           <label class="block text-xs font-semibold text-slate-600 mb-1">地點／店名</label>
           <input id="modalStopName" type="text" placeholder="例如 札幌 PARCO 7F JUMP SHOP" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm" />
-        </div>
-        <div>
-          <label class="block text-xs font-semibold text-slate-600 mb-1">營業時間</label>
-          <input id="modalStopHours" type="text" placeholder="例如 10:00–20:00" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm" />
         </div>
         <div>
           <label class="block text-xs font-semibold text-slate-600 mb-1">Google 地圖連結或座標（選填）</label>
@@ -415,9 +421,15 @@
           <textarea id="modalStopNote" rows="2" placeholder="想買什麼、交通或訂位提醒..." class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm"></textarea>
         </div>
       </div>
-      <div class="flex justify-end gap-2 pt-2">
-        <button type="button" onclick="closeStopModal()" class="px-4 py-2 rounded-xl border border-slate-200 text-xs font-semibold text-slate-600 hover:bg-slate-50">取消</button>
-        <button type="button" onclick="saveStopFromModal()" class="px-4 py-2 rounded-xl bg-rose-500 text-white text-xs font-semibold hover:bg-rose-600">儲存並同步</button>
+      <div class="flex items-center justify-between gap-2 pt-3 border-t border-slate-100">
+        <button type="button" id="modalStopDeleteBtn" onclick="openDeleteConfirm('stop')" class="hidden inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border border-rose-200 bg-rose-50 text-rose-600 text-xs font-semibold hover:bg-rose-100 transition">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/></svg>
+          刪除行程
+        </button>
+        <div class="flex items-center gap-2 ml-auto">
+          <button type="button" onclick="closeStopModal()" class="px-4 py-2 rounded-xl border border-slate-200 text-xs font-semibold text-slate-600 hover:bg-slate-50">取消</button>
+          <button type="button" onclick="saveStopFromModal()" class="px-4 py-2 rounded-xl bg-rose-500 text-white text-xs font-semibold hover:bg-rose-600">儲存並同步</button>
+        </div>
       </div>
     </div>
   </div>
@@ -470,9 +482,34 @@
           <input id="modalSmPartnerNote" type="text" placeholder="例如：想買草莓跟和牛回民宿煎！" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm" />
         </div>
       </div>
-      <div class="flex justify-end gap-2 pt-2">
-        <button type="button" onclick="closeSupermarketModal()" class="px-4 py-2 rounded-xl border border-slate-200 text-xs font-semibold text-slate-600 hover:bg-slate-50">取消</button>
-        <button type="button" onclick="saveSupermarketFromModal()" class="px-4 py-2 rounded-xl bg-rose-500 text-white text-xs font-semibold hover:bg-rose-600">儲存並同步</button>
+      <div class="flex items-center justify-between gap-2 pt-3 border-t border-slate-100">
+        <button type="button" id="modalSmDeleteBtn" onclick="openDeleteConfirm('sm')" class="hidden inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border border-rose-200 bg-rose-50 text-rose-600 text-xs font-semibold hover:bg-rose-100 transition">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/></svg>
+          刪除超市
+        </button>
+        <div class="flex items-center gap-2 ml-auto">
+          <button type="button" onclick="closeSupermarketModal()" class="px-4 py-2 rounded-xl border border-slate-200 text-xs font-semibold text-slate-600 hover:bg-slate-50">取消</button>
+          <button type="button" onclick="saveSupermarketFromModal()" class="px-4 py-2 rounded-xl bg-rose-500 text-white text-xs font-semibold hover:bg-rose-600">儲存並同步</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Two-Step Delete Confirmation Modal -->
+  <div id="deleteConfirmModal" class="fixed inset-0 z-[60] hidden bg-slate-950/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl border border-slate-200 shadow-2xl w-full max-w-sm p-5 space-y-4">
+      <div class="flex items-start gap-3">
+        <div class="w-10 h-10 rounded-full bg-rose-100 text-rose-600 flex items-center justify-center shrink-0">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>
+        </div>
+        <div class="space-y-1 min-w-0">
+          <h4 id="deleteConfirmTitle" class="text-base font-bold text-slate-900">確認刪除？</h4>
+          <p id="deleteConfirmDesc" class="text-xs text-slate-600 leading-relaxed"></p>
+        </div>
+      </div>
+      <div class="flex justify-end gap-2 pt-1">
+        <button type="button" onclick="closeDeleteConfirm()" class="px-4 py-2 rounded-xl border border-slate-200 text-xs font-semibold text-slate-600 hover:bg-slate-50">取消</button>
+        <button type="button" onclick="executeConfirmedDelete()" class="px-4 py-2 rounded-xl bg-rose-600 text-white text-xs font-semibold hover:bg-rose-700">確認刪除</button>
       </div>
     </div>
   </div>
@@ -1141,6 +1178,27 @@
       }
     }
 
+    const PENCIL_ICON_SVG = '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"/><path d="m15 5 4 4"/></svg>';
+    let pendingDeleteAction = null;
+
+    function populateStopOrderSelect(dayId, currentStopId) {
+      const select = document.getElementById('modalStopOrder');
+      const dayStops = sortStopsChronologically(state.stops.filter(x => x.day_id === dayId));
+      const isEdit = !!currentStopId;
+      const total = isEdit ? dayStops.length : dayStops.length + 1;
+      const currentIdx = isEdit ? dayStops.findIndex(x => x.id === currentStopId) : (total - 1);
+      const selectedPos = currentIdx >= 0 ? currentIdx + 1 : total;
+
+      let opts = '';
+      for (let pos = 1; pos <= total; pos++) {
+        const suffix = isEdit
+          ? (pos === selectedPos ? '（目前）' : '')
+          : (pos === total ? '（最後）' : '');
+        opts += `<option value="${pos}" ${pos === selectedPos ? 'selected' : ''}>第 ${pos} 順位${suffix}</option>`;
+      }
+      select.innerHTML = opts;
+    }
+
     function openAddModal(dayId) {
       document.getElementById('stopModalTitle').textContent = '新增行程景點';
       document.getElementById('modalStopId').value = '';
@@ -1153,6 +1211,8 @@
       document.getElementById('modalStopMapInput').value = '';
       document.getElementById('modalStopIcon').value = 'auto';
       document.getElementById('modalStopNote').value = '';
+      populateStopOrderSelect(dayId, null);
+      document.getElementById('modalStopDeleteBtn').classList.add('hidden');
       document.getElementById('stopModal').classList.remove('hidden');
     }
 
@@ -1170,6 +1230,8 @@
       document.getElementById('modalStopMapInput').value = (s.lat && s.lng) ? `${s.lat}, ${s.lng}` : '';
       document.getElementById('modalStopIcon').value = getCustomIconsMap()[s.id] || 'auto';
       document.getElementById('modalStopNote').value = s.note || '';
+      populateStopOrderSelect(s.day_id, s.id);
+      document.getElementById('modalStopDeleteBtn').classList.remove('hidden');
       document.getElementById('stopModal').classList.remove('hidden');
     }
 
@@ -1177,10 +1239,50 @@
       document.getElementById('stopModal').classList.add('hidden');
     }
 
+    function openDeleteConfirm(type) {
+      if (type === 'stop') {
+        const stopId = document.getElementById('modalStopId').value;
+        const s = state.stops.find(x => x.id === stopId);
+        if (!s) return;
+        pendingDeleteAction = { type: 'stop', id: stopId };
+        document.getElementById('deleteConfirmTitle').textContent = '確認刪除這個行程嗎？';
+        document.getElementById('deleteConfirmDesc').textContent = `刪除「${s.name}」後，將即時同步從雲端與旅伴的畫面中移除，且無法復原。`;
+      } else if (type === 'sm') {
+        const smId = document.getElementById('modalSmId').value;
+        const sm = state.supermarkets.find(x => x.id === smId);
+        if (!sm) return;
+        pendingDeleteAction = { type: 'sm', id: smId };
+        document.getElementById('deleteConfirmTitle').textContent = '確認刪除這間超市嗎？';
+        document.getElementById('deleteConfirmDesc').textContent = `刪除「${sm.name}」後，將即時同步從雲端與旅伴的畫面中移除，且無法復原。`;
+      } else {
+        return;
+      }
+      document.getElementById('deleteConfirmModal').classList.remove('hidden');
+    }
+
+    function closeDeleteConfirm() {
+      document.getElementById('deleteConfirmModal').classList.add('hidden');
+      pendingDeleteAction = null;
+    }
+
+    async function executeConfirmedDelete() {
+      const action = pendingDeleteAction;
+      if (!action) return;
+      closeDeleteConfirm();
+      if (action.type === 'stop') {
+        closeStopModal();
+        await deleteStop(action.id);
+      } else if (action.type === 'sm') {
+        closeSupermarketModal();
+        await deleteSupermarket(action.id);
+      }
+    }
+
     async function saveStopFromModal() {
       const stopId = document.getElementById('modalStopId').value;
       const dayId = document.getElementById('modalDayId').value;
       const time = document.getElementById('modalStopTime').value.trim() || '彈性時間';
+      const targetPos = parseInt(document.getElementById('modalStopOrder').value, 10);
       const cat = document.getElementById('modalStopCat').value;
       const isBackup = document.getElementById('modalStopIsBackup').checked;
       const name = document.getElementById('modalStopName').value.trim();
@@ -1198,6 +1300,7 @@
         return showToast('無法辨識座標格式，請貼上含經緯度的 Google Maps 網址或「緯度, 經度」');
       }
       const dayMeta = DAY_META.find(d => d.id === dayId);
+      const nowIso = new Date().toISOString();
 
       if (stopId) {
         setCustomIconForStop(stopId, iconChoice);
@@ -1205,15 +1308,48 @@
         if (s) {
           s.time = time; s.cat = cat; s.cat_label = finalLabel; s.name = name; s.hours = hours; s.note = note;
           if (parsedCoords) { s.lat = parsedCoords.lat; s.lng = parsedCoords.lng; }
-          if (sb) await sb.from('trip_stops').update({ time, cat, cat_label: finalLabel, name, hours, note, lat: s.lat, lng: s.lng, updated_at: new Date().toISOString() }).eq('id', stopId);
-          else saveLocalFallback();
+
+          const dayStops = sortStopsChronologically(state.stops.filter(x => x.day_id === dayId));
+          const oldIdx = dayStops.findIndex(x => x.id === stopId);
+          const newIdx = !isNaN(targetPos) ? Math.max(0, Math.min(targetPos - 1, dayStops.length - 1)) : oldIdx;
+          const orderChanged = oldIdx >= 0 && newIdx !== oldIdx;
+          let reordered = dayStops;
+          if (orderChanged) {
+            reordered = [...dayStops];
+            const [moved] = reordered.splice(oldIdx, 1);
+            reordered.splice(newIdx, 0, moved);
+            reordered.forEach((item, i) => { item.sort_order = i + 1; });
+            state.stops = sortStopsChronologically(state.stops);
+          }
+
+          if (sb) {
+            const updates = [
+              sb.from('trip_stops').update({
+                time, cat, cat_label: finalLabel, name, hours, note,
+                lat: s.lat, lng: s.lng, sort_order: s.sort_order, updated_at: nowIso
+              }).eq('id', stopId)
+            ];
+            if (orderChanged) {
+              reordered.forEach(item => {
+                if (item.id !== stopId) {
+                  updates.push(
+                    sb.from('trip_stops').update({ sort_order: item.sort_order, updated_at: nowIso }).eq('id', item.id)
+                  );
+                }
+              });
+            }
+            await Promise.all(updates);
+          } else {
+            saveLocalFallback();
+          }
         }
       } else {
-        const dayStops = state.stops.filter(x => x.day_id === dayId);
+        const dayStops = sortStopsChronologically(state.stops.filter(x => x.day_id === dayId));
+        const insertIdx = !isNaN(targetPos) ? Math.max(0, Math.min(targetPos - 1, dayStops.length)) : dayStops.length;
         const newStop = {
           id: 'custom_' + Date.now(),
           day_id: dayId,
-          sort_order: dayStops.length + 1,
+          sort_order: insertIdx + 1,
           time,
           name,
           cat,
@@ -1226,9 +1362,24 @@
           lng: parsedCoords ? parsedCoords.lng : (dayMeta ? dayMeta.defaultLng : 139.7770)
         };
         setCustomIconForStop(newStop.id, iconChoice);
+        const reordered = [...dayStops];
+        reordered.splice(insertIdx, 0, newStop);
+        reordered.forEach((item, i) => { item.sort_order = i + 1; });
         state.stops.push(newStop);
-        if (sb) await sb.from('trip_stops').insert(newStop);
-        else saveLocalFallback();
+        state.stops = sortStopsChronologically(state.stops);
+
+        if (sb) {
+          await sb.from('trip_stops').insert(newStop);
+          if (insertIdx < dayStops.length) {
+            await Promise.all(
+              reordered
+                .filter(item => item.id !== newStop.id)
+                .map(item => sb.from('trip_stops').update({ sort_order: item.sort_order, updated_at: nowIso }).eq('id', item.id))
+            );
+          }
+        } else {
+          saveLocalFallback();
+        }
       }
 
       closeStopModal();
@@ -1355,7 +1506,7 @@
       const days = state.selectedDay === 'all' ? DAY_META : DAY_META.filter(d => d.id === state.selectedDay);
 
       container.innerHTML = days.map(day => {
-        const dayStops = state.stops.filter(s => s.day_id === day.id);
+        const dayStops = sortStopsChronologically(state.stops.filter(s => s.day_id === day.id));
         return `
         <article class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
           <div class="grid grid-cols-1 sm:grid-cols-12 border-b border-slate-100">
@@ -1382,8 +1533,11 @@
             ${dayStops.map((stop, idx) => {
               const isDone = !!stop.visited;
               return `
-                <div class="rounded-xl border ${isDone ? 'border-emerald-200 bg-emerald-50/40' : 'border-slate-200 bg-white'} p-3.5 transition hover:shadow-sm">
-                  <div class="flex items-start justify-between gap-3">
+                <div class="relative rounded-xl border ${isDone ? 'border-emerald-200 bg-emerald-50/40' : 'border-slate-200 bg-white'} p-3.5 transition hover:shadow-sm">
+                  <button type="button" onclick="openEditModal('${stop.id}')" title="編輯行程（可調整順位或刪除）" aria-label="編輯行程" class="absolute top-2.5 right-2.5 inline-flex items-center justify-center w-8 h-8 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100 border border-transparent hover:border-slate-200 transition">
+                    ${PENCIL_ICON_SVG}
+                  </button>
+                  <div class="flex items-start justify-between gap-3 pr-9">
                     <div class="flex items-start gap-3 min-w-0 flex-1">
                       <span class="w-6 h-6 rounded-full text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5" style="background:${day.color}">${idx + 1}</span>
                       <div class="min-w-0 flex-1">
@@ -1395,30 +1549,22 @@
                         <h4 class="text-sm font-bold text-slate-900 mt-1 ${isDone ? 'line-through text-slate-500' : ''}">${stop.name}</h4>
                         <p class="text-xs text-slate-600 mt-1 leading-relaxed">${stop.note || ''}</p>
                         <div class="mt-2.5 flex items-center gap-1.5">
-                          <input id="pnote_${stop.id}" type="text" value="${(stop.partner_note || '').replace(/"/g, '&quot;')}" placeholder="寫下旅伴共用註記（例如：這家我想去！）" class="flex-1 px-2.5 py-1.5 rounded-lg border border-slate-200 bg-slate-50 text-xs focus:outline-none focus:ring-1 focus:ring-rose-400" />
+                          <input id="pnote_${stop.id}" type="text" value="${(stop.partner_note || '').replace(/"/g, '&quot;')}" placeholder="寫下旅伴共用註記（例如：這家我想去！）" class="flex-1 min-w-0 px-2.5 py-1.5 rounded-lg border border-slate-200 bg-slate-50 text-xs focus:outline-none focus:ring-1 focus:ring-rose-400" />
                           <button type="button" onclick="savePartnerNote('${stop.id}')" class="px-2.5 py-1.5 rounded-lg bg-slate-800 text-white text-[11px] font-semibold hover:bg-slate-700 shrink-0">儲存註記</button>
                         </div>
                       </div>
                     </div>
                   </div>
-                  <div class="flex flex-col sm:flex-row sm:flex-wrap sm:items-center sm:justify-end gap-1.5 mt-2.5 pt-2 border-t border-slate-100">
-                    <div class="flex items-center justify-end gap-1">
-                      <button type="button" onclick="moveStop('${stop.id}', -1)" ${idx === 0 ? 'disabled' : ''} title="上移" class="px-2 py-1 rounded-lg text-xs font-semibold text-slate-500 hover:bg-slate-100 disabled:opacity-30 disabled:pointer-events-none">↑ 上移</button>
-                      <button type="button" onclick="moveStop('${stop.id}', 1)" ${idx === dayStops.length - 1 ? 'disabled' : ''} title="下移" class="px-2 py-1 rounded-lg text-xs font-semibold text-slate-500 hover:bg-slate-100 disabled:opacity-30 disabled:pointer-events-none">↓ 下移</button>
-                      <button type="button" onclick="openEditModal('${stop.id}')" class="px-2 py-1 rounded-lg text-xs text-slate-500 hover:bg-slate-100">編輯</button>
-                      <button type="button" onclick="deleteStop('${stop.id}')" class="px-2 py-1 rounded-lg text-xs text-slate-400 hover:text-rose-600 hover:bg-rose-50">刪除</button>
-                    </div>
-                    <div class="flex items-center justify-end gap-1 sm:gap-1.5 flex-nowrap">
-                      <button type="button" onclick="openGoogleMapsStop('${stop.id}')" class="inline-flex items-center gap-1 px-2 sm:px-2.5 py-1 rounded-lg text-[11px] sm:text-xs font-semibold text-blue-700 bg-blue-50 hover:bg-blue-100 border border-blue-200 transition whitespace-nowrap">
-                        <i data-lucide="navigation" class="w-3 h-3 sm:w-3.5 sm:h-3.5 shrink-0"></i>Google 導航
-                      </button>
-                      <button type="button" onclick="focusStopOnMap('${stop.id}', ${stop.lat}, ${stop.lng})" class="inline-flex items-center gap-1 px-2 sm:px-2.5 py-1 rounded-lg text-[11px] sm:text-xs font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 transition whitespace-nowrap">
-                        <i data-lucide="map-pin" class="w-3 h-3 sm:w-3.5 sm:h-3.5 shrink-0"></i>在地圖查看
-                      </button>
-                      <button type="button" onclick="toggleVisited('${stop.id}')" class="inline-flex items-center gap-1 px-2 sm:px-2.5 py-1 rounded-lg text-[11px] sm:text-xs font-semibold transition whitespace-nowrap ${isDone ? 'bg-emerald-600 text-white' : 'bg-white border border-slate-200 text-slate-700 hover:bg-slate-50'}">
-                        <i data-lucide="${isDone ? 'check-circle-2' : 'circle'}" class="w-3 h-3 sm:w-3.5 sm:h-3.5 shrink-0"></i>${isDone ? '已打卡' : '標記已逛'}
-                      </button>
-                    </div>
+                  <div class="flex items-center justify-end gap-1 sm:gap-1.5 flex-nowrap mt-2.5 pt-2 border-t border-slate-100">
+                    <button type="button" onclick="openGoogleMapsStop('${stop.id}')" class="inline-flex items-center gap-1 px-2 sm:px-2.5 py-1 rounded-lg text-[11px] sm:text-xs font-semibold text-blue-700 bg-blue-50 hover:bg-blue-100 border border-blue-200 transition whitespace-nowrap">
+                      <i data-lucide="navigation" class="w-3 h-3 sm:w-3.5 sm:h-3.5 shrink-0"></i>Google 導航
+                    </button>
+                    <button type="button" onclick="focusStopOnMap('${stop.id}', ${stop.lat}, ${stop.lng})" class="inline-flex items-center gap-1 px-2 sm:px-2.5 py-1 rounded-lg text-[11px] sm:text-xs font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 transition whitespace-nowrap">
+                      <i data-lucide="map-pin" class="w-3 h-3 sm:w-3.5 sm:h-3.5 shrink-0"></i>在地圖查看
+                    </button>
+                    <button type="button" onclick="toggleVisited('${stop.id}')" class="inline-flex items-center gap-1 px-2 sm:px-2.5 py-1 rounded-lg text-[11px] sm:text-xs font-semibold transition whitespace-nowrap ${isDone ? 'bg-emerald-600 text-white' : 'bg-white border border-slate-200 text-slate-700 hover:bg-slate-50'}">
+                      <i data-lucide="${isDone ? 'check-circle-2' : 'circle'}" class="w-3 h-3 sm:w-3.5 sm:h-3.5 shrink-0"></i>${isDone ? '已打卡' : '標記已逛'}
+                    </button>
                   </div>
                 </div>
               `;
@@ -1561,15 +1707,12 @@
                       <button type="button" onclick="saveSupermarketNote('${escapeHtml(sm.id)}')" class="px-2.5 py-1.5 rounded-lg bg-slate-800 text-white text-[11px] font-semibold hover:bg-slate-700 shrink-0">儲存備註</button>
                     </div>
                   </div>
-                  <div class="flex flex-wrap items-center justify-between gap-1.5 pt-2 border-t border-slate-100">
-                    <div class="flex items-center gap-1">
-                      <button type="button" onclick="openEditSupermarketModal('${escapeHtml(sm.id)}')" class="px-2 py-1 rounded-lg text-xs text-slate-500 hover:bg-slate-100">編輯</button>
-                      <button type="button" onclick="deleteSupermarket('${escapeHtml(sm.id)}')" class="px-2 py-1 rounded-lg text-xs text-slate-400 hover:text-rose-600 hover:bg-rose-50">刪除</button>
-                    </div>
-                    <div class="flex items-center justify-end gap-1.5 flex-nowrap">
-                      <button type="button" onclick="openGoogleMapsSupermarket('${escapeHtml(sm.id)}')" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-semibold text-blue-700 bg-blue-50 hover:bg-blue-100 border border-blue-200 transition whitespace-nowrap">Google 導航</button>
-                      ${hasCoords ? `<button type="button" onclick="focusLocation(${Number(sm.lat)}, ${Number(sm.lng)}, '${safeTitle}')" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 transition whitespace-nowrap">在地圖查看</button>` : ''}
-                    </div>
+                  <div class="flex items-center justify-end gap-1.5 pt-2 border-t border-slate-100 flex-nowrap">
+                    <button type="button" onclick="openGoogleMapsSupermarket('${escapeHtml(sm.id)}')" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-semibold text-blue-700 bg-blue-50 hover:bg-blue-100 border border-blue-200 transition whitespace-nowrap">Google 導航</button>
+                    ${hasCoords ? `<button type="button" onclick="focusLocation(${Number(sm.lat)}, ${Number(sm.lng)}, '${safeTitle}')" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 transition whitespace-nowrap">在地圖查看</button>` : ''}
+                    <button type="button" onclick="openEditSupermarketModal('${escapeHtml(sm.id)}')" title="編輯超市（可刪除）" aria-label="編輯超市" class="inline-flex items-center justify-center w-7 h-7 rounded-lg text-slate-500 hover:text-slate-800 bg-slate-50 hover:bg-slate-200 border border-slate-200 transition shrink-0">
+                      ${PENCIL_ICON_SVG}
+                    </button>
                   </div>
                 </div>
               `;
@@ -1604,6 +1747,7 @@
       document.getElementById('modalSmMapInput').value = '';
       document.getElementById('modalSmNote').value = '';
       document.getElementById('modalSmPartnerNote').value = '';
+      document.getElementById('modalSmDeleteBtn').classList.add('hidden');
       document.getElementById('supermarketModal').classList.remove('hidden');
     }
 
@@ -1620,6 +1764,7 @@
       document.getElementById('modalSmMapInput').value = (sm.lat != null && sm.lng != null) ? `${sm.lat}, ${sm.lng}` : '';
       document.getElementById('modalSmNote').value = sm.note || '';
       document.getElementById('modalSmPartnerNote').value = sm.partner_note || '';
+      document.getElementById('modalSmDeleteBtn').classList.remove('hidden');
       document.getElementById('supermarketModal').classList.remove('hidden');
     }
 
@@ -1751,7 +1896,6 @@
     async function deleteSupermarket(smId) {
       const target = state.supermarkets.find(s => s.id === smId);
       if (!target) return;
-      if (!confirm(`確定要刪除「${target.name}」嗎？`)) return;
       const backup = [...state.supermarkets];
       state.supermarkets = state.supermarkets.filter(s => s.id !== smId);
       renderSupermarkets();
