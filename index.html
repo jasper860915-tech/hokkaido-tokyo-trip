@@ -20,9 +20,125 @@
   <style>
     body {
       font-family: 'Inter', 'Noto Sans TC', -apple-system, BlinkMacSystemFont, sans-serif;
-      background-color: #f8fafc;
+      background-color: #e8f1fb;
       color: #0f172a;
+      transition: background 0.25s ease, color 0.25s ease;
     }
+    /* Theme 1: 北海道冬日雪藍 (Default) */
+    html[data-theme="snow"] body {
+      background:
+        radial-gradient(circle at 12% 8%, rgba(186, 230, 253, 0.55) 0%, transparent 42%),
+        radial-gradient(circle at 88% 18%, rgba(199, 210, 254, 0.45) 0%, transparent 45%),
+        linear-gradient(180deg, #e8f1fb 0%, #eef5fc 48%, #e2edf9 100%);
+      background-attachment: fixed;
+    }
+    html[data-theme="snow"] header { background-color: rgba(244, 249, 255, 0.88) !important; border-color: rgba(186, 214, 244, 0.85) !important; }
+    html[data-theme="snow"] #rightPane { background-color: rgba(232, 242, 252, 0.72) !important; border-color: rgba(186, 214, 244, 0.85) !important; }
+    html[data-theme="snow"] #leftPane .bg-white { background-color: rgba(255, 255, 255, 0.88); backdrop-filter: blur(8px); }
+    html[data-theme="snow"] #leftPane .border-slate-200 { border-color: rgba(191, 219, 244, 0.9); }
+
+    /* Theme 2: 日系奶茶暖米 */
+    html[data-theme="cream"] body {
+      background:
+        radial-gradient(circle at 14% 10%, rgba(253, 230, 196, 0.48) 0%, transparent 45%),
+        radial-gradient(circle at 86% 22%, rgba(245, 222, 200, 0.42) 0%, transparent 46%),
+        linear-gradient(180deg, #f7f1e8 0%, #f5efe6 50%, #ede4d5 100%);
+      background-attachment: fixed;
+      color: #292118;
+    }
+    html[data-theme="cream"] header { background-color: rgba(252, 248, 242, 0.9) !important; border-color: #e4d8c8 !important; }
+    html[data-theme="cream"] #rightPane { background-color: rgba(244, 236, 224, 0.75) !important; border-color: #e4d8c8 !important; }
+    html[data-theme="cream"] #leftPane .bg-white { background-color: rgba(255, 253, 249, 0.92); backdrop-filter: blur(8px); }
+    html[data-theme="cream"] #leftPane .border-slate-200 { border-color: #e6dccd; }
+
+    /* Theme 3: 柔粉雪櫻 */
+    html[data-theme="sakura"] body {
+      background:
+        radial-gradient(circle at 15% 10%, rgba(251, 207, 232, 0.45) 0%, transparent 44%),
+        radial-gradient(circle at 85% 20%, rgba(221, 214, 254, 0.45) 0%, transparent 46%),
+        linear-gradient(180deg, #fdf2f8 0%, #f8f2fc 50%, #eef2ff 100%);
+      background-attachment: fixed;
+    }
+    html[data-theme="sakura"] header { background-color: rgba(255, 248, 252, 0.88) !important; border-color: #f0d7e8 !important; }
+    html[data-theme="sakura"] #rightPane { background-color: rgba(247, 239, 250, 0.75) !important; border-color: #f0d7e8 !important; }
+    html[data-theme="sakura"] #leftPane .bg-white { background-color: rgba(255, 255, 255, 0.88); backdrop-filter: blur(8px); }
+    html[data-theme="sakura"] #leftPane .border-slate-200 { border-color: #ecd9ea; }
+
+    /* Theme 4: 簡約純白 */
+    html[data-theme="light"] body {
+      background: #f8fafc;
+    }
+
+    /* Theme 5: 冬夜星空 (Dark Mode) */
+    html[data-theme="dark"] body {
+      background:
+        radial-gradient(circle at 15% 10%, rgba(30, 58, 138, 0.35) 0%, transparent 45%),
+        radial-gradient(circle at 85% 20%, rgba(76, 29, 149, 0.25) 0%, transparent 45%),
+        linear-gradient(180deg, #0b1120 0%, #0f172a 55%, #111827 100%);
+      background-attachment: fixed;
+      color: #e2e8f0;
+    }
+    html[data-theme="dark"] header { background-color: rgba(15, 23, 42, 0.92) !important; border-color: #1e293b !important; }
+    html[data-theme="dark"] #rightPane { background-color: #0f172a !important; border-color: #1e293b !important; }
+    html[data-theme="dark"] .bg-white,
+    html[data-theme="dark"] .bg-white\/70 { background-color: #1e293b !important; }
+    html[data-theme="dark"] .bg-slate-50,
+    html[data-theme="dark"] .bg-slate-50\/70 { background-color: #0f172a !important; }
+    html[data-theme="dark"] .bg-slate-100 { background-color: #334155 !important; }
+    html[data-theme="dark"] .bg-sky-50,
+    html[data-theme="dark"] .bg-sky-50\/90,
+    html[data-theme="dark"] .bg-blue-50,
+    html[data-theme="dark"] .bg-blue-50\/40 { background-color: rgba(30, 58, 138, 0.28) !important; }
+    html[data-theme="dark"] .bg-amber-50 { background-color: rgba(120, 53, 15, 0.32) !important; }
+    html[data-theme="dark"] .bg-emerald-50,
+    html[data-theme="dark"] .bg-emerald-50\/40 { background-color: rgba(6, 78, 59, 0.32) !important; }
+    html[data-theme="dark"] .bg-rose-50 { background-color: rgba(136, 19, 55, 0.32) !important; }
+    html[data-theme="dark"] .bg-pink-50 { background-color: rgba(131, 24, 67, 0.3) !important; }
+    html[data-theme="dark"] .bg-indigo-50 { background-color: rgba(49, 46, 129, 0.32) !important; }
+    html[data-theme="dark"] .bg-violet-50 { background-color: rgba(76, 29, 149, 0.32) !important; }
+    html[data-theme="dark"] .bg-cyan-50 { background-color: rgba(22, 78, 99, 0.32) !important; }
+    html[data-theme="dark"] .border-slate-200,
+    html[data-theme="dark"] .border-slate-300,
+    html[data-theme="dark"] .border-slate-100,
+    html[data-theme="dark"] .divide-slate-100 > :not([hidden]) ~ :not([hidden]) { border-color: #334155 !important; }
+    html[data-theme="dark"] .border-sky-200,
+    html[data-theme="dark"] .border-blue-200,
+    html[data-theme="dark"] .border-blue-300 { border-color: rgba(56, 189, 248, 0.35) !important; }
+    html[data-theme="dark"] .border-amber-200 { border-color: rgba(251, 191, 36, 0.35) !important; }
+    html[data-theme="dark"] .border-emerald-200 { border-color: rgba(52, 211, 153, 0.35) !important; }
+    html[data-theme="dark"] .border-rose-200 { border-color: rgba(251, 113, 133, 0.38) !important; }
+    html[data-theme="dark"] .text-slate-900,
+    html[data-theme="dark"] .text-slate-800 { color: #f1f5f9 !important; }
+    html[data-theme="dark"] .text-slate-700 { color: #cbd5e1 !important; }
+    html[data-theme="dark"] .text-slate-600 { color: #94a3b8 !important; }
+    html[data-theme="dark"] .text-slate-500,
+    html[data-theme="dark"] .text-slate-400 { color: #94a3b8 !important; }
+    html[data-theme="dark"] .text-sky-950,
+    html[data-theme="dark"] .text-sky-700,
+    html[data-theme="dark"] .text-blue-700 { color: #7dd3fc !important; }
+    html[data-theme="dark"] .text-amber-800,
+    html[data-theme="dark"] .text-amber-700 { color: #fcd34d !important; }
+    html[data-theme="dark"] .text-emerald-700 { color: #6ee7b7 !important; }
+    html[data-theme="dark"] .text-rose-700,
+    html[data-theme="dark"] .text-rose-600 { color: #fda4af !important; }
+    html[data-theme="dark"] .text-pink-700 { color: #f9a8d4 !important; }
+    html[data-theme="dark"] .text-indigo-700 { color: #a5b4fc !important; }
+    html[data-theme="dark"] .text-violet-700 { color: #c4b5fd !important; }
+    html[data-theme="dark"] .text-cyan-700 { color: #67e8f9 !important; }
+    html[data-theme="dark"] input,
+    html[data-theme="dark"] select,
+    html[data-theme="dark"] textarea {
+      background-color: #0f172a !important;
+      color: #f1f5f9 !important;
+      border-color: #334155 !important;
+    }
+    html[data-theme="dark"] .tab-btn.bg-slate-900 { background-color: #e11d48 !important; color: #ffffff !important; }
+    html[data-theme="dark"] .hover\:bg-slate-100:hover,
+    html[data-theme="dark"] .hover\:bg-slate-50:hover,
+    html[data-theme="dark"] .hover\:bg-slate-200:hover { background-color: #334155 !important; }
+    html[data-theme="dark"] .leaflet-popup-content-wrapper { background: #1e293b; color: #f1f5f9; }
+    html[data-theme="dark"] .leaflet-popup-tip { background: #1e293b; }
+
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
     .wander-pin {
@@ -43,6 +159,16 @@
       padding: 2px;
     }
   </style>
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('trip_theme_v1') || 'snow';
+        document.documentElement.setAttribute('data-theme', t);
+      } catch (e) {
+        document.documentElement.setAttribute('data-theme', 'snow');
+      }
+    })();
+  </script>
 </head>
 <body class="min-h-screen flex flex-col">
 
@@ -61,18 +187,36 @@
           </div>
         </div>
 
-        <button type="button" id="mobileMapToggle" class="lg:hidden inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-rose-50 text-rose-600 text-xs font-semibold border border-rose-200 shrink-0">
-          <i data-lucide="map" class="w-3.5 h-3.5"></i>
-          <span id="mobileMapToggleLabel">地圖</span>
-        </button>
+        <div class="flex items-center gap-1.5 shrink-0">
+          <!-- Theme Switcher Dropdown -->
+          <div class="relative" id="themePickerWrap">
+            <button type="button" id="themePickerBtn" onclick="toggleThemeMenu(event)" title="切換網頁背景主題" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-full bg-white border border-slate-200 text-slate-700 text-xs font-semibold hover:bg-slate-50 transition shrink-0">
+              <span id="themeCurrentIcon">❄️</span>
+              <span class="hidden sm:inline" id="themeCurrentLabel">雪藍</span>
+            </button>
+            <div id="themeMenu" class="hidden absolute right-0 mt-1.5 w-40 rounded-2xl bg-white border border-slate-200 shadow-xl p-1.5 z-50 space-y-0.5">
+              <button type="button" data-theme-opt="snow" onclick="applyTheme('snow')" class="theme-opt-btn w-full flex items-center justify-between px-2.5 py-1.5 rounded-xl text-xs font-semibold text-slate-700 hover:bg-slate-100 transition"><span>❄️ 冬日雪藍</span><span class="theme-check text-rose-500 hidden">✓</span></button>
+              <button type="button" data-theme-opt="cream" onclick="applyTheme('cream')" class="theme-opt-btn w-full flex items-center justify-between px-2.5 py-1.5 rounded-xl text-xs font-semibold text-slate-700 hover:bg-slate-100 transition"><span>☕ 日系奶茶</span><span class="theme-check text-rose-500 hidden">✓</span></button>
+              <button type="button" data-theme-opt="sakura" onclick="applyTheme('sakura')" class="theme-opt-btn w-full flex items-center justify-between px-2.5 py-1.5 rounded-xl text-xs font-semibold text-slate-700 hover:bg-slate-100 transition"><span>🌸 柔粉雪櫻</span><span class="theme-check text-rose-500 hidden">✓</span></button>
+              <button type="button" data-theme-opt="dark" onclick="applyTheme('dark')" class="theme-opt-btn w-full flex items-center justify-between px-2.5 py-1.5 rounded-xl text-xs font-semibold text-slate-700 hover:bg-slate-100 transition"><span>🌙 冬夜星空</span><span class="theme-check text-rose-500 hidden">✓</span></button>
+              <button type="button" data-theme-opt="light" onclick="applyTheme('light')" class="theme-opt-btn w-full flex items-center justify-between px-2.5 py-1.5 rounded-xl text-xs font-semibold text-slate-700 hover:bg-slate-100 transition"><span>⬜ 簡約純白</span><span class="theme-check text-rose-500 hidden">✓</span></button>
+            </div>
+          </div>
+
+          <button type="button" id="mobileMapToggle" class="lg:hidden inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-rose-50 text-rose-600 text-xs font-semibold border border-rose-200 shrink-0">
+            <i data-lucide="map" class="w-3.5 h-3.5"></i>
+            <span id="mobileMapToggleLabel">地圖</span>
+          </button>
+        </div>
       </div>
 
-      <nav class="grid grid-cols-5 lg:flex items-center gap-1" aria-label="主導覽">
+      <nav class="grid grid-cols-3 lg:flex items-center gap-1" aria-label="主導覽">
         <button type="button" data-tab="itinerary" class="tab-btn px-1.5 sm:px-3 py-1.5 rounded-full text-[11px] sm:text-sm font-semibold whitespace-nowrap text-center transition bg-slate-900 text-white">行程規劃</button>
         <button type="button" data-tab="bookings" class="tab-btn px-1.5 sm:px-3 py-1.5 rounded-full text-[11px] sm:text-sm font-semibold whitespace-nowrap text-center transition text-slate-600 hover:bg-slate-100">機票住宿</button>
         <button type="button" data-tab="places" class="tab-btn px-1.5 sm:px-3 py-1.5 rounded-full text-[11px] sm:text-sm font-semibold whitespace-nowrap text-center transition text-slate-600 hover:bg-slate-100">店家總覽</button>
         <button type="button" data-tab="supermarkets" class="tab-btn px-1.5 sm:px-3 py-1.5 rounded-full text-[11px] sm:text-sm font-semibold whitespace-nowrap text-center transition text-slate-600 hover:bg-slate-100">超市</button>
         <button type="button" data-tab="checklist" class="tab-btn px-1.5 sm:px-3 py-1.5 rounded-full text-[11px] sm:text-sm font-semibold whitespace-nowrap text-center transition text-slate-600 hover:bg-slate-100">行前清單</button>
+        <button type="button" data-tab="split" class="tab-btn px-1.5 sm:px-3 py-1.5 rounded-full text-[11px] sm:text-sm font-semibold whitespace-nowrap text-center transition text-slate-600 hover:bg-slate-100">💰 分帳</button>
       </nav>
     </div>
   </header>
@@ -328,6 +472,61 @@
         </div>
       </div>
 
+      <!-- TAB 6: SPLIT (LIGHTSPLIT STYLE) -->
+      <div id="tab-split" class="tab-panel hidden space-y-5">
+        <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-sm space-y-4">
+          <div class="flex flex-wrap items-start justify-between gap-2.5">
+            <div>
+              <h2 class="text-base sm:text-lg font-extrabold text-slate-900">旅遊分帳本（Lightsplit 風格）</h2>
+              <p class="text-xs text-slate-500 mt-0.5">支援 JPY 日圓／TWD 台幣自動換算、彈性分攤與即時結算，所有旅伴同步更新。</p>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <button type="button" onclick="openSplitSettingsModal()" class="px-2.5 py-1.5 rounded-xl bg-slate-50 border border-slate-200 text-slate-700 text-xs font-semibold hover:bg-slate-100 transition whitespace-nowrap">⚙ 成員與匯率</button>
+              <button type="button" onclick="openExpenseModal()" class="px-3 py-1.5 rounded-xl bg-rose-500 text-white text-xs font-semibold hover:bg-rose-600 shadow-xs transition whitespace-nowrap">＋ 記一筆</button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
+            <div class="rounded-xl bg-gradient-to-br from-sky-600 to-blue-700 text-white p-3.5 shadow-xs col-span-2 sm:col-span-1">
+              <span class="text-[11px] text-sky-100 block">旅途總花費（換算台幣）</span>
+              <p id="splitTotalTwd" class="text-xl font-extrabold mt-0.5 tabular-nums">NT$0</p>
+              <p id="splitTotalJpy" class="text-[11px] text-sky-100/90 mt-0.5 tabular-nums">約 ¥0</p>
+            </div>
+            <div class="rounded-xl bg-slate-50 border border-slate-200 p-3.5">
+              <span class="text-[11px] text-slate-500 block">目前換算匯率</span>
+              <p id="splitRateDisplay" class="text-sm sm:text-base font-extrabold text-slate-900 mt-0.5 tabular-nums">1 JPY = 0.215 TWD</p>
+              <button type="button" onclick="openSplitSettingsModal()" class="text-[11px] font-semibold text-blue-700 hover:underline mt-0.5">點擊修改匯率／成員</button>
+            </div>
+            <div class="rounded-xl bg-slate-50 border border-slate-200 p-3.5">
+              <span class="text-[11px] text-slate-500 block">已記錄筆數</span>
+              <p id="splitCountDisplay" class="text-sm sm:text-base font-extrabold text-slate-900 mt-0.5 tabular-nums">0 筆</p>
+              <button type="button" onclick="exportExpensesCsv()" class="text-[11px] font-semibold text-slate-600 hover:underline mt-0.5">匯出對帳 CSV</button>
+            </div>
+          </div>
+
+          <!-- Settlement Suggestions -->
+          <div class="rounded-xl bg-sky-50 border border-sky-200 p-3.5 space-y-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <h3 class="text-xs font-extrabold text-sky-950">💸 結算建議（誰該給誰多少錢）</h3>
+              <span class="text-[11px] text-sky-700 font-medium">自動抵銷互欠</span>
+            </div>
+            <div id="splitSettlementList" class="space-y-2"></div>
+          </div>
+
+          <!-- Member Breakdown -->
+          <div id="splitMemberBreakdown" class="grid grid-cols-1 sm:grid-cols-2 gap-2"></div>
+        </div>
+
+        <!-- Expense List -->
+        <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-sm space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h3 class="text-sm font-extrabold text-slate-900">消費明細</h3>
+            <div id="splitCatFilterBar" class="flex items-center gap-1 overflow-x-auto no-scrollbar pb-0.5"></div>
+          </div>
+          <div id="splitExpenseList" class="divide-y divide-slate-100"></div>
+        </div>
+      </div>
+
     </section>
 
     <!-- Right Sticky Map Pane -->
@@ -491,6 +690,135 @@
           <button type="button" onclick="closeSupermarketModal()" class="px-4 py-2 rounded-xl border border-slate-200 text-xs font-semibold text-slate-600 hover:bg-slate-50">取消</button>
           <button type="button" onclick="saveSupermarketFromModal()" class="px-4 py-2 rounded-xl bg-rose-500 text-white text-xs font-semibold hover:bg-rose-600">儲存並同步</button>
         </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Add / Edit Expense Modal -->
+  <div id="expenseModal" class="fixed inset-0 z-50 hidden bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl border border-slate-200 shadow-xl w-full max-w-md max-h-[90vh] overflow-y-auto p-5 space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 id="expenseModalTitle" class="text-base font-bold text-slate-900">記一筆消費</h3>
+        <button type="button" onclick="closeExpenseModal()" class="text-slate-400 hover:text-slate-600 text-sm font-bold px-2 py-1">✕</button>
+      </div>
+      <div class="space-y-3 text-sm">
+        <input type="hidden" id="modalExId" />
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-1">日期</label>
+            <select id="modalExDate" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm bg-white">
+              <option value="行前">行前預付</option>
+              <option value="12/25">12/25 (五)</option>
+              <option value="12/26">12/26 (六)</option>
+              <option value="12/27">12/27 (日)</option>
+              <option value="12/28">12/28 (一)</option>
+              <option value="12/29">12/29 (二)</option>
+              <option value="12/30">12/30 (三)</option>
+              <option value="12/31">12/31 (四)</option>
+              <option value="01/01">01/01 (五)</option>
+              <option value="01/02">01/02 (六)</option>
+              <option value="結算">結算還款</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-1">分類</label>
+            <select id="modalExCat" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm bg-white">
+              <option value="food">🍣 餐飲美食</option>
+              <option value="transit">🚄 交通包車</option>
+              <option value="hotel">🏠 住宿</option>
+              <option value="shopping">🛍️ 購物／藥妝</option>
+              <option value="supermarket">🥩 超市採買</option>
+              <option value="activity">⛷️ 滑雪／門票</option>
+              <option value="settle">🤝 還款結清</option>
+              <option value="other">📌 其他</option>
+            </select>
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-600 mb-1">消費項目</label>
+          <input id="modalExTitle" type="text" placeholder="例如：根室花丸迴轉壽司、AEON 和牛便當" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm" />
+        </div>
+        <div class="grid grid-cols-3 gap-2">
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-1">幣別</label>
+            <select id="modalExCurrency" onchange="updateExpenseModalPreview()" class="w-full px-2.5 py-2 rounded-xl border border-slate-200 text-sm bg-white font-semibold">
+              <option value="JPY">JPY ¥</option>
+              <option value="TWD">TWD NT$</option>
+            </select>
+          </div>
+          <div class="col-span-2">
+            <label class="block text-xs font-semibold text-slate-600 mb-1">金額 <span id="modalExConvertedHint" class="text-sky-700 font-normal"></span></label>
+            <input id="modalExAmount" type="number" min="0" step="any" oninput="updateExpenseModalPreview()" placeholder="例如 6800" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm font-semibold" />
+          </div>
+        </div>
+
+        <!-- Free-text Payer (No preset default) -->
+        <div class="space-y-1.5">
+          <label class="block text-xs font-semibold text-slate-600">誰先付的（付款人，可自行輸入名字）</label>
+          <input id="modalExPayer" type="text" oninput="onExpensePayerInput()" placeholder="輸入付款人名字，或點擊下方已有成員帶入" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm" />
+          <div id="modalExPayerChips" class="flex flex-wrap items-center gap-1.5"></div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-slate-600 mb-1">分攤方式</label>
+          <select id="modalExSplitMode" onchange="renderExpenseSplitBox()" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm bg-white">
+            <option value="equal">勾選成員平分</option>
+            <option value="exact">自訂每人金額</option>
+          </select>
+        </div>
+
+        <div class="rounded-xl bg-slate-50 border border-slate-200 p-3 space-y-2">
+          <div id="modalExSplitBox" class="space-y-1.5"></div>
+          <div class="flex items-center gap-1.5 pt-2 border-t border-slate-200">
+            <input id="modalQuickAddMember" type="text" onkeydown="if(event.key==='Enter'){event.preventDefault();quickAddSplitMember();}" placeholder="新增分攤成員名字（例如：小明）" class="flex-1 min-w-0 px-2.5 py-1.5 rounded-lg border border-slate-200 bg-white text-xs" />
+            <button type="button" onclick="quickAddSplitMember()" class="px-2.5 py-1.5 rounded-lg bg-slate-800 text-white text-xs font-semibold hover:bg-slate-700 shrink-0">＋ 加入</button>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-slate-600 mb-1">備註（選填）</label>
+          <input id="modalExNote" type="text" placeholder="刷哪張卡、誰多買了什麼…" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm" />
+        </div>
+      </div>
+      <div class="flex items-center justify-between gap-2 pt-3 border-t border-slate-100">
+        <button type="button" id="modalExDeleteBtn" onclick="openDeleteConfirm('expense')" class="hidden inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border border-rose-200 bg-rose-50 text-rose-600 text-xs font-semibold hover:bg-rose-100 transition">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/></svg>
+          刪除紀錄
+        </button>
+        <div class="flex items-center gap-2 ml-auto">
+          <button type="button" onclick="closeExpenseModal()" class="px-4 py-2 rounded-xl border border-slate-200 text-xs font-semibold text-slate-600 hover:bg-slate-50">取消</button>
+          <button type="button" onclick="saveExpenseFromModal()" class="px-4 py-2 rounded-xl bg-rose-500 text-white text-xs font-semibold hover:bg-rose-600">儲存並同步</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Split Settings Modal (Editable Member Names & Exchange Rate) -->
+  <div id="splitSettingsModal" class="fixed inset-0 z-50 hidden bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl border border-slate-200 shadow-xl w-full max-w-sm max-h-[90vh] overflow-y-auto p-5 space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="text-base font-bold text-slate-900">分帳成員與匯率設定</h3>
+        <button type="button" onclick="closeSplitSettingsModal()" class="text-slate-400 hover:text-slate-600 text-sm font-bold px-2 py-1">✕</button>
+      </div>
+      <div class="space-y-3 text-sm">
+        <div>
+          <label class="block text-xs font-semibold text-slate-600 mb-1">日圓匯率（1 JPY = ? TWD）</label>
+          <input id="modalSplitRate" type="number" step="0.001" min="0.01" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm font-semibold" />
+        </div>
+        <div class="space-y-2">
+          <div class="flex items-center justify-between">
+            <label class="block text-xs font-semibold text-slate-600">成員名單（可直接改名，將同步更新舊帳）</label>
+          </div>
+          <div id="modalMembersEditor" class="space-y-2"></div>
+          <div class="flex items-center gap-1.5 pt-1">
+            <input id="modalNewMemberInput" type="text" onkeydown="if(event.key==='Enter'){event.preventDefault();addMemberRowInSettings();}" placeholder="輸入新成員名字" class="flex-1 min-w-0 px-3 py-1.5 rounded-xl border border-slate-200 text-xs" />
+            <button type="button" onclick="addMemberRowInSettings()" class="px-3 py-1.5 rounded-xl bg-slate-800 text-white text-xs font-semibold hover:bg-slate-700 shrink-0">＋ 新增</button>
+          </div>
+        </div>
+      </div>
+      <div class="flex justify-end gap-2 pt-2 border-t border-slate-100">
+        <button type="button" onclick="closeSplitSettingsModal()" class="px-4 py-2 rounded-xl border border-slate-200 text-xs font-semibold text-slate-600 hover:bg-slate-50">取消</button>
+        <button type="button" onclick="saveSplitSettings()" class="px-4 py-2 rounded-xl bg-rose-500 text-white text-xs font-semibold hover:bg-rose-600">儲存並同步</button>
       </div>
     </div>
   </div>
@@ -813,6 +1141,49 @@
       }
     ];
 
+    const EXPENSE_CAT_META = {
+      all: { label: '全部', icon: '' },
+      food: { label: '餐飲', icon: '🍣' },
+      transit: { label: '交通', icon: '🚄' },
+      hotel: { label: '住宿', icon: '🏠' },
+      shopping: { label: '購物', icon: '🛍️' },
+      supermarket: { label: '超市', icon: '🥩' },
+      activity: { label: '滑雪門票', icon: '⛷️' },
+      settle: { label: '還款結清', icon: '🤝' },
+      other: { label: '其他', icon: '📌' }
+    };
+
+    const THEME_META = {
+      snow: { icon: '❄️', label: '雪藍' },
+      cream: { icon: '☕', label: '奶茶' },
+      sakura: { icon: '🌸', label: '雪櫻' },
+      dark: { icon: '🌙', label: '星空' },
+      light: { icon: '⬜', label: '純白' }
+    };
+
+    function applyTheme(themeKey) {
+      const key = THEME_META[themeKey] ? themeKey : 'snow';
+      document.documentElement.setAttribute('data-theme', key);
+      try { localStorage.setItem('trip_theme_v1', key); } catch (e) {}
+      const iconEl = document.getElementById('themeCurrentIcon');
+      const labelEl = document.getElementById('themeCurrentLabel');
+      if (iconEl) iconEl.textContent = THEME_META[key].icon;
+      if (labelEl) labelEl.textContent = THEME_META[key].label;
+      document.querySelectorAll('.theme-opt-btn').forEach(btn => {
+        const isCur = btn.dataset.themeOpt === key;
+        const chk = btn.querySelector('.theme-check');
+        if (chk) chk.classList.toggle('hidden', !isCur);
+      });
+      const menu = document.getElementById('themeMenu');
+      if (menu) menu.classList.add('hidden');
+    }
+
+    function toggleThemeMenu(ev) {
+      if (ev) ev.stopPropagation();
+      const menu = document.getElementById('themeMenu');
+      if (menu) menu.classList.toggle('hidden');
+    }
+
     let sb = null;
     const isSupabaseConfigured = SUPABASE_URL.startsWith('https://') && SUPABASE_ANON_KEY.length > 20 && SUPABASE_ANON_KEY !== 'YOUR_SUPABASE_ANON_KEY';
 
@@ -822,9 +1193,12 @@
       mapVisibleDays: DAY_META.map(d => d.id),
       placeCat: 'all',
       placeQuery: '',
+      splitCat: 'all',
       stops: JSON.parse(JSON.stringify(INITIAL_STOPS)),
       checklist: JSON.parse(JSON.stringify(INITIAL_CHECKLIST)),
       supermarkets: JSON.parse(JSON.stringify(INITIAL_SUPERMARKETS)),
+      splitSettings: { id: 'default', jpy_rate: 0.215, members: [] },
+      expenses: [],
       mobileShowMap: false
     };
 
@@ -852,6 +1226,10 @@
         if (c) state.checklist = JSON.parse(c);
         const sm = localStorage.getItem('jp_trip_supermarkets_v1');
         if (sm) state.supermarkets = JSON.parse(sm);
+        const ss = localStorage.getItem('jp_trip_split_settings_v1');
+        if (ss) state.splitSettings = JSON.parse(ss);
+        const ex = localStorage.getItem('jp_trip_expenses_v1');
+        if (ex) state.expenses = JSON.parse(ex);
       } catch (e) {}
     }
 
@@ -860,6 +1238,8 @@
         localStorage.setItem('jp_trip_stops_v2', JSON.stringify(state.stops));
         localStorage.setItem('jp_trip_checklist_v2', JSON.stringify(state.checklist));
         localStorage.setItem('jp_trip_supermarkets_v1', JSON.stringify(state.supermarkets));
+        localStorage.setItem('jp_trip_split_settings_v1', JSON.stringify(state.splitSettings));
+        localStorage.setItem('jp_trip_expenses_v1', JSON.stringify(state.expenses));
       } catch (e) {}
     }
 
@@ -910,6 +1290,33 @@
           state.supermarkets = smData;
         }
 
+        const { data: ssData, error: ssErr } = await sb
+          .from('trip_split_settings')
+          .select('*')
+          .eq('id', 'default')
+          .maybeSingle();
+        if (ssErr) throw ssErr;
+
+        if (!ssData) {
+          const defaultSettings = { id: 'default', jpy_rate: 0.215, members: [] };
+          const { error: up4 } = await sb.from('trip_split_settings').upsert(defaultSettings);
+          if (up4) throw up4;
+          state.splitSettings = defaultSettings;
+        } else {
+          state.splitSettings = {
+            id: ssData.id || 'default',
+            jpy_rate: Number(ssData.jpy_rate) > 0 ? Number(ssData.jpy_rate) : 0.215,
+            members: Array.isArray(ssData.members) ? ssData.members : []
+          };
+        }
+
+        const { data: exData, error: exErr } = await sb
+          .from('trip_expenses')
+          .select('*')
+          .order('created_at', { ascending: false });
+        if (exErr) throw exErr;
+        state.expenses = exData || [];
+
         badge.textContent = '🟢 雲端即時同步中';
         badge.className = 'inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200 shrink-0';
 
@@ -941,6 +1348,24 @@
             if (data) {
               state.supermarkets = data;
               renderSupermarkets();
+            }
+          })
+          .on('postgres_changes', { event: '*', schema: 'public', table: 'trip_split_settings' }, async () => {
+            const { data } = await sb.from('trip_split_settings').select('*').eq('id', 'default').maybeSingle();
+            if (data) {
+              state.splitSettings = {
+                id: data.id || 'default',
+                jpy_rate: Number(data.jpy_rate) > 0 ? Number(data.jpy_rate) : 0.215,
+                members: Array.isArray(data.members) ? data.members : []
+              };
+              renderSplitTab();
+            }
+          })
+          .on('postgres_changes', { event: '*', schema: 'public', table: 'trip_expenses' }, async () => {
+            const { data } = await sb.from('trip_expenses').select('*').order('created_at', { ascending: false });
+            if (data) {
+              state.expenses = data;
+              renderSplitTab();
             }
           })
           .subscribe();
@@ -1254,6 +1679,13 @@
         pendingDeleteAction = { type: 'sm', id: smId };
         document.getElementById('deleteConfirmTitle').textContent = '確認刪除這間超市嗎？';
         document.getElementById('deleteConfirmDesc').textContent = `刪除「${sm.name}」後，將即時同步從雲端與旅伴的畫面中移除，且無法復原。`;
+      } else if (type === 'expense') {
+        const exId = document.getElementById('modalExId').value;
+        const ex = state.expenses.find(x => x.id === exId);
+        if (!ex) return;
+        pendingDeleteAction = { type: 'expense', id: exId };
+        document.getElementById('deleteConfirmTitle').textContent = '確認刪除這筆分帳紀錄嗎？';
+        document.getElementById('deleteConfirmDesc').textContent = `刪除「${ex.title}」後，系統會自動重新計算結算金額並即時同步至雲端。`;
       } else {
         return;
       }
@@ -1275,6 +1707,9 @@
       } else if (action.type === 'sm') {
         closeSupermarketModal();
         await deleteSupermarket(action.id);
+      } else if (action.type === 'expense') {
+        closeExpenseModal();
+        await deleteExpense(action.id);
       }
     }
 
@@ -1914,6 +2349,608 @@
       }
     }
 
+    // ======================== SPLIT / LIGHTSPLIT MODULE ========================
+    let modalDraftMembers = [];
+
+    function getKnownSplitMembers() {
+      const set = new Set();
+      (state.splitSettings.members || []).forEach(m => { if (m && m.trim()) set.add(m.trim()); });
+      (state.expenses || []).forEach(ex => {
+        if (ex.payer && ex.payer.trim()) set.add(ex.payer.trim());
+        Object.keys(ex.shares || {}).forEach(k => { if (k && k.trim()) set.add(k.trim()); });
+      });
+      return Array.from(set);
+    }
+
+    function splitToTwd(amount, currency) {
+      const rate = Number(state.splitSettings.jpy_rate) || 0.215;
+      return currency === 'TWD' ? Number(amount || 0) : Number(amount || 0) * rate;
+    }
+
+    function fmtTwd(n) {
+      return 'NT$' + Math.round(Number(n || 0)).toLocaleString('zh-TW');
+    }
+
+    function fmtJpy(n) {
+      return '¥' + Math.round(Number(n || 0)).toLocaleString('zh-TW');
+    }
+
+    function computeSplitBalances() {
+      const rate = Number(state.splitSettings.jpy_rate) || 0.215;
+      const allMembers = getKnownSplitMembers();
+      const paid = {};
+      const owed = {};
+      allMembers.forEach(m => { paid[m] = 0; owed[m] = 0; });
+
+      let totalSpendTwd = 0;
+      (state.expenses || []).forEach(ex => {
+        const amtTwd = splitToTwd(ex.amount, ex.currency);
+        if (ex.category !== 'settle') totalSpendTwd += amtTwd;
+        if (ex.payer) {
+          paid[ex.payer] = (paid[ex.payer] || 0) + amtTwd;
+        }
+        Object.entries(ex.shares || {}).forEach(([person, shareAmt]) => {
+          owed[person] = (owed[person] || 0) + splitToTwd(shareAmt, ex.currency);
+        });
+      });
+
+      const nets = allMembers.map(m => ({
+        name: m,
+        paid: paid[m] || 0,
+        owed: owed[m] || 0,
+        net: (paid[m] || 0) - (owed[m] || 0)
+      }));
+
+      const debtors = nets.filter(x => x.net < -1).map(x => ({ name: x.name, amt: -x.net })).sort((a, b) => b.amt - a.amt);
+      const creditors = nets.filter(x => x.net > 1).map(x => ({ name: x.name, amt: x.net })).sort((a, b) => b.amt - a.amt);
+      const transfers = [];
+      let i = 0, j = 0;
+      while (i < debtors.length && j < creditors.length) {
+        const d = debtors[i], c = creditors[j];
+        const move = Math.min(d.amt, c.amt);
+        if (move > 1) transfers.push({ from: d.name, to: c.name, twd: move, jpy: move / rate });
+        d.amt -= move;
+        c.amt -= move;
+        if (d.amt <= 1) i++;
+        if (c.amt <= 1) j++;
+      }
+
+      return { totalSpendTwd, nets, transfers, rate };
+    }
+
+    function renderSplitTab() {
+      const totalTwdEl = document.getElementById('splitTotalTwd');
+      if (!totalTwdEl) return;
+
+      const { totalSpendTwd, nets, transfers, rate } = computeSplitBalances();
+      totalTwdEl.textContent = fmtTwd(totalSpendTwd);
+      document.getElementById('splitTotalJpy').textContent = `約 ${fmtJpy(totalSpendTwd / rate)}`;
+      document.getElementById('splitRateDisplay').textContent = `1 JPY = ${rate} TWD`;
+      document.getElementById('splitCountDisplay').textContent = `${state.expenses.length} 筆`;
+
+      const settleEl = document.getElementById('splitSettlementList');
+      if (state.expenses.length === 0) {
+        settleEl.innerHTML = '<div class="rounded-lg bg-white border border-sky-200 px-3 py-2.5 text-xs text-slate-600">尚未有消費紀錄，點擊右上角「＋ 記一筆」即可開始分帳（付款人可自行輸入任意名字）。</div>';
+      } else if (transfers.length === 0) {
+        settleEl.innerHTML = '<div class="rounded-lg bg-emerald-50 border border-emerald-200 px-3 py-2 text-xs font-bold text-emerald-700">✓ 目前所有成員帳目已完全結清！</div>';
+      } else {
+        settleEl.innerHTML = transfers.map(tr => {
+          const safeFrom = escapeHtml(tr.from).replace(/&#39;/g, "\\'");
+          const safeTo = escapeHtml(tr.to).replace(/&#39;/g, "\\'");
+          return `
+            <div class="flex flex-wrap items-center justify-between gap-2 bg-white rounded-xl border border-sky-200 px-3 py-2.5">
+              <div class="text-xs">
+                <span class="font-extrabold text-slate-900">${escapeHtml(tr.from)}</span>
+                <span class="text-slate-400 mx-1">→ 應付給 →</span>
+                <span class="font-extrabold text-sky-700">${escapeHtml(tr.to)}</span>
+                <div class="mt-0.5 font-extrabold text-sm text-rose-600 tabular-nums">${fmtTwd(tr.twd)} <span class="text-xs font-semibold text-slate-500">（約 ${fmtJpy(tr.jpy)}）</span></div>
+              </div>
+              <button type="button" onclick="recordQuickSettlement('${safeFrom}', '${safeTo}', ${Math.round(tr.twd)})" class="px-2.5 py-1.5 rounded-lg bg-emerald-600 text-white text-xs font-semibold hover:bg-emerald-700 transition whitespace-nowrap">一鍵記為已還款</button>
+            </div>
+          `;
+        }).join('');
+      }
+
+      const mbEl = document.getElementById('splitMemberBreakdown');
+      if (nets.length === 0) {
+        mbEl.innerHTML = '';
+      } else {
+        mbEl.innerHTML = nets.map(n => `
+          <div class="rounded-xl bg-slate-50 border border-slate-200 p-2.5 text-xs space-y-0.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-bold text-slate-900 truncate">${escapeHtml(n.name)}</span>
+              <span class="font-bold tabular-nums shrink-0 ${n.net > 1 ? 'text-emerald-700' : n.net < -1 ? 'text-rose-600' : 'text-slate-500'}">
+                ${n.net > 1 ? '+' + fmtTwd(n.net) : n.net < -1 ? '-' + fmtTwd(-n.net) : '已平'}
+              </span>
+            </div>
+            <div class="text-slate-500 tabular-nums">先付 ${fmtTwd(n.paid)} · 應分攤 ${fmtTwd(n.owed)}</div>
+          </div>
+        `).join('');
+      }
+
+      const filterKeys = ['all', 'food', 'transit', 'hotel', 'shopping', 'supermarket', 'activity', 'settle', 'other'];
+      document.getElementById('splitCatFilterBar').innerHTML = filterKeys.map(k => {
+        const meta = EXPENSE_CAT_META[k];
+        const active = state.splitCat === k;
+        return `<button type="button" onclick="state.splitCat='${k}'; renderSplitTab();" class="px-2.5 py-1 rounded-lg text-xs font-semibold whitespace-nowrap transition ${active ? 'bg-slate-900 text-white' : 'bg-slate-100 text-slate-600 hover:bg-slate-200'}">${meta.icon ? meta.icon + ' ' : ''}${meta.label}</button>`;
+      }).join('');
+
+      const filtered = state.splitCat === 'all' ? state.expenses : state.expenses.filter(e => e.category === state.splitCat);
+      const listEl = document.getElementById('splitExpenseList');
+      if (filtered.length === 0) {
+        listEl.innerHTML = '<div class="py-8 text-center text-xs text-slate-500">目前還沒有消費明細，點擊上方「＋ 記一筆」開始記錄！</div>';
+      } else {
+        listEl.innerHTML = filtered.map(ex => {
+          const meta = EXPENSE_CAT_META[ex.category] || EXPENSE_CAT_META.other;
+          const twd = splitToTwd(ex.amount, ex.currency);
+          const shareSummary = Object.entries(ex.shares || {})
+            .filter(([, v]) => Number(v) > 0)
+            .map(([k, v]) => `${escapeHtml(k)} ${ex.currency === 'JPY' ? fmtJpy(v) : fmtTwd(v)}`)
+            .join(' · ');
+          return `
+            <div class="py-3 flex items-start justify-between gap-2.5">
+              <div class="min-w-0 flex-1 space-y-0.5">
+                <div class="flex flex-wrap items-center gap-1.5">
+                  <span class="px-2 py-0.5 rounded-md text-[11px] font-bold bg-sky-50 text-sky-700 border border-sky-200">${escapeHtml(ex.expense_date || '')}</span>
+                  <span class="text-xs font-semibold text-slate-600">${meta.icon} ${meta.label}</span>
+                  <span class="text-xs text-slate-500">· ${escapeHtml(ex.payer)} 先付</span>
+                </div>
+                <p class="text-sm font-bold text-slate-900">${escapeHtml(ex.title)}</p>
+                <p class="text-xs text-slate-500 leading-relaxed">${shareSummary}${ex.note ? ' ｜ ' + escapeHtml(ex.note) : ''}</p>
+              </div>
+              <div class="text-right shrink-0 flex items-center gap-2">
+                <div>
+                  <p class="text-sm font-extrabold text-slate-900 tabular-nums">${ex.currency === 'JPY' ? fmtJpy(ex.amount) : fmtTwd(ex.amount)}</p>
+                  ${ex.currency === 'JPY' ? `<p class="text-[11px] text-slate-500 tabular-nums">≈ ${fmtTwd(twd)}</p>` : ''}
+                </div>
+                <button type="button" onclick="openExpenseModal('${escapeHtml(ex.id)}')" title="編輯或刪除紀錄" aria-label="編輯消費紀錄" class="inline-flex items-center justify-center w-7 h-7 rounded-lg text-slate-500 hover:text-slate-800 bg-slate-50 hover:bg-slate-200 border border-slate-200 transition shrink-0">
+                  ${PENCIL_ICON_SVG}
+                </button>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+    }
+
+    function renderPayerChips() {
+      const chipsEl = document.getElementById('modalExPayerChips');
+      if (!chipsEl) return;
+      const curPayer = document.getElementById('modalExPayer').value.trim();
+      const pool = Array.from(new Set([...(state.splitSettings.members || []), ...modalDraftMembers])).filter(Boolean);
+      if (pool.length === 0) {
+        chipsEl.innerHTML = '<span class="text-[11px] text-slate-400">尚未設定固定成員，可直接輸入名字或由下方加入成員</span>';
+        return;
+      }
+      chipsEl.innerHTML = pool.map(m => {
+        const safeM = escapeHtml(m).replace(/&#39;/g, "\\'");
+        const active = curPayer === m;
+        return `<button type="button" onclick="selectExpensePayer('${safeM}')" class="px-2.5 py-1 rounded-full text-[11px] font-semibold border transition ${active ? 'bg-slate-900 text-white border-slate-900' : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100'}">${escapeHtml(m)}</button>`;
+      }).join('');
+    }
+
+    function selectExpensePayer(name) {
+      document.getElementById('modalExPayer').value = name;
+      onExpensePayerInput();
+    }
+
+    function onExpensePayerInput() {
+      const typed = document.getElementById('modalExPayer').value.trim();
+      if (typed && !modalDraftMembers.includes(typed)) {
+        // Keep current split selections intact while reflecting newly typed payer
+        const prevShares = collectCurrentModalSharesMap();
+        renderPayerChips();
+        renderExpenseSplitBox(prevShares, true);
+      } else {
+        renderPayerChips();
+      }
+    }
+
+    function collectCurrentModalSharesMap() {
+      const mode = document.getElementById('modalExSplitMode').value;
+      const map = {};
+      if (mode === 'equal') {
+        document.querySelectorAll('.ex-split-chk').forEach(c => {
+          map[c.dataset.member] = c.checked ? 1 : 0;
+        });
+      } else {
+        document.querySelectorAll('.ex-exact-input').forEach(inp => {
+          map[inp.dataset.member] = parseFloat(inp.value) || 0;
+        });
+      }
+      return map;
+    }
+
+    function getExpenseModalMemberPool() {
+      const set = new Set([...(state.splitSettings.members || []), ...modalDraftMembers]);
+      const payer = document.getElementById('modalExPayer').value.trim();
+      if (payer) set.add(payer);
+      return Array.from(set).filter(Boolean);
+    }
+
+    function quickAddSplitMember() {
+      const inp = document.getElementById('modalQuickAddMember');
+      const name = inp.value.trim();
+      if (!name) return;
+      const mode = document.getElementById('modalExSplitMode').value;
+      const prevShares = collectCurrentModalSharesMap();
+      if (!modalDraftMembers.includes(name)) modalDraftMembers.push(name);
+      if (mode === 'equal') prevShares[name] = 1;
+      inp.value = '';
+      renderPayerChips();
+      renderExpenseSplitBox(prevShares, true);
+    }
+
+    function updateExpenseModalPreview() {
+      const cur = document.getElementById('modalExCurrency').value;
+      const amt = parseFloat(document.getElementById('modalExAmount').value) || 0;
+      const rate = Number(state.splitSettings.jpy_rate) || 0.215;
+      const hint = document.getElementById('modalExConvertedHint');
+      hint.textContent = amt > 0 ? (cur === 'JPY' ? `（約 ${fmtTwd(amt * rate)}）` : `（約 ${fmtJpy(amt / rate)}）`) : '';
+      refreshExpenseEqualHints();
+    }
+
+    function refreshExpenseEqualHints() {
+      const amt = parseFloat(document.getElementById('modalExAmount').value) || 0;
+      const cur = document.getElementById('modalExCurrency').value;
+      const chks = Array.from(document.querySelectorAll('.ex-split-chk'));
+      const count = chks.filter(c => c.checked).length;
+      chks.forEach((c, idx) => {
+        const el = document.getElementById('exEqHint_' + idx);
+        if (!el) return;
+        el.textContent = c.checked && count > 0 ? (cur === 'JPY' ? fmtJpy(amt / count) : fmtTwd(amt / count)) : '不參與';
+      });
+    }
+
+    function renderExpenseSplitBox(existingShares, preserveChecks) {
+      const mode = document.getElementById('modalExSplitMode').value;
+      const cur = document.getElementById('modalExCurrency').value;
+      const box = document.getElementById('modalExSplitBox');
+      const pool = getExpenseModalMemberPool();
+
+      if (pool.length === 0) {
+        box.innerHTML = '<p class="text-xs text-slate-500">請先輸入付款人名字，或於下方「＋ 加入」同行成員即可選擇分攤方式。</p>';
+        return;
+      }
+
+      if (mode === 'equal') {
+        box.innerHTML = `<p class="text-xs font-semibold text-slate-600">勾選參與平分的成員：</p>` +
+          pool.map((m, idx) => {
+            const checked = existingShares
+              ? (existingShares[m] != null ? existingShares[m] > 0 : !!preserveChecks)
+              : true;
+            return `
+              <label class="flex items-center justify-between text-xs py-1 cursor-pointer">
+                <span class="flex items-center gap-2 min-w-0">
+                  <input type="checkbox" class="ex-split-chk w-4 h-4 accent-sky-600 rounded" data-member="${escapeHtml(m)}" ${checked ? 'checked' : ''} onchange="refreshExpenseEqualHints()" />
+                  <span class="font-semibold text-slate-800 truncate">${escapeHtml(m)}</span>
+                </span>
+                <span id="exEqHint_${idx}" class="text-slate-500 tabular-nums shrink-0"></span>
+              </label>
+            `;
+          }).join('');
+        refreshExpenseEqualHints();
+      } else {
+        box.innerHTML = `<p class="text-xs font-semibold text-slate-600">自訂每人分攤金額（${cur}）：</p>` +
+          pool.map(m => {
+            const val = (existingShares && existingShares[m] != null && existingShares[m] !== '') ? existingShares[m] : '';
+            return `
+              <div class="flex items-center justify-between gap-2 text-xs">
+                <span class="font-semibold text-slate-800 truncate">${escapeHtml(m)}</span>
+                <input type="number" min="0" step="any" class="ex-exact-input w-28 px-2.5 py-1 rounded-lg border border-slate-200 bg-white text-right font-semibold" data-member="${escapeHtml(m)}" value="${val}" placeholder="0" />
+              </div>
+            `;
+          }).join('');
+      }
+    }
+
+    function openExpenseModal(exId) {
+      const ex = exId ? state.expenses.find(x => x.id === exId) : null;
+      modalDraftMembers = getKnownSplitMembers();
+      document.getElementById('expenseModalTitle').textContent = ex ? '編輯消費紀錄' : '記一筆消費';
+      document.getElementById('modalExId').value = ex ? ex.id : '';
+      document.getElementById('modalExDate').value = ex ? (ex.expense_date || '12/26') : '12/26';
+      document.getElementById('modalExCat').value = ex ? (ex.category || 'food') : 'food';
+      document.getElementById('modalExTitle').value = ex ? (ex.title || '') : '';
+      document.getElementById('modalExCurrency').value = ex ? (ex.currency || 'JPY') : 'JPY';
+      document.getElementById('modalExAmount').value = ex ? ex.amount : '';
+      // No preset payer when adding a new expense!
+      document.getElementById('modalExPayer').value = ex ? (ex.payer || '') : '';
+      document.getElementById('modalExSplitMode').value = ex ? (ex.split_mode || 'equal') : 'equal';
+      document.getElementById('modalExNote').value = ex ? (ex.note || '') : '';
+      document.getElementById('modalQuickAddMember').value = '';
+      document.getElementById('modalExDeleteBtn').classList.toggle('hidden', !ex);
+      renderPayerChips();
+      renderExpenseSplitBox(ex ? ex.shares : null, false);
+      updateExpenseModalPreview();
+      document.getElementById('expenseModal').classList.remove('hidden');
+    }
+
+    function closeExpenseModal() {
+      document.getElementById('expenseModal').classList.add('hidden');
+    }
+
+    async function syncSplitSettingsToCloud() {
+      state.splitSettings.updated_at = new Date().toISOString();
+      if (sb) {
+        const { error } = await sb.from('trip_split_settings').upsert({
+          id: 'default',
+          jpy_rate: state.splitSettings.jpy_rate,
+          members: state.splitSettings.members,
+          updated_at: state.splitSettings.updated_at
+        });
+        if (error) console.error('Sync split settings error:', error);
+      } else {
+        saveLocalFallback();
+      }
+    }
+
+    async function saveExpenseFromModal() {
+      const exId = document.getElementById('modalExId').value;
+      const expense_date = document.getElementById('modalExDate').value;
+      const category = document.getElementById('modalExCat').value;
+      const title = document.getElementById('modalExTitle').value.trim();
+      const currency = document.getElementById('modalExCurrency').value;
+      const amount = parseFloat(document.getElementById('modalExAmount').value);
+      const payer = document.getElementById('modalExPayer').value.trim();
+      const split_mode = document.getElementById('modalExSplitMode').value;
+      const note = document.getElementById('modalExNote').value.trim();
+
+      if (!title) return showToast('請輸入消費項目');
+      if (!(amount > 0)) return showToast('請輸入大於 0 的金額');
+      if (!payer) return showToast('請輸入「誰先付的（付款人）」名字');
+
+      const shares = {};
+      if (split_mode === 'equal') {
+        const chosen = Array.from(document.querySelectorAll('.ex-split-chk')).filter(c => c.checked).map(c => c.dataset.member);
+        if (chosen.length === 0) return showToast('請至少勾選 1 位分攤成員');
+        const per = amount / chosen.length;
+        chosen.forEach(m => { shares[m] = Number(per.toFixed(2)); });
+      } else {
+        let sum = 0;
+        document.querySelectorAll('.ex-exact-input').forEach(inp => {
+          const v = parseFloat(inp.value) || 0;
+          if (v > 0) shares[inp.dataset.member] = v;
+          sum += v;
+        });
+        if (Math.abs(sum - amount) > 1) {
+          return showToast(`自訂分攤加總（${sum}）需等於總金額（${amount}）`);
+        }
+      }
+
+      // Automatically remember any newly typed payer / split member names
+      const mergedMembers = Array.from(new Set([
+        ...(state.splitSettings.members || []),
+        ...modalDraftMembers,
+        payer,
+        ...Object.keys(shares)
+      ])).filter(Boolean);
+      const membersChanged = mergedMembers.length !== (state.splitSettings.members || []).length ||
+        mergedMembers.some((m, idx) => state.splitSettings.members[idx] !== m);
+      if (membersChanged) {
+        state.splitSettings.members = mergedMembers;
+        await syncSplitSettingsToCloud();
+      }
+
+      const nowIso = new Date().toISOString();
+      if (exId) {
+        const target = state.expenses.find(x => x.id === exId);
+        if (target) {
+          Object.assign(target, { expense_date, category, title, currency, amount, payer, split_mode, shares, note, updated_at: nowIso });
+          if (sb) {
+            const { error } = await sb.from('trip_expenses').update({
+              expense_date, category, title, currency, amount, payer, split_mode, shares, note, updated_at: nowIso
+            }).eq('id', exId);
+            if (error) return showToast('同步失敗：' + error.message);
+          } else {
+            saveLocalFallback();
+          }
+        }
+      } else {
+        const newEx = {
+          id: 'ex_' + Date.now(),
+          expense_date,
+          category,
+          title,
+          currency,
+          amount,
+          payer,
+          split_mode,
+          shares,
+          note,
+          created_at: nowIso,
+          updated_at: nowIso
+        };
+        state.expenses.unshift(newEx);
+        if (sb) {
+          const { error } = await sb.from('trip_expenses').insert(newEx);
+          if (error) {
+            state.expenses = state.expenses.filter(x => x.id !== newEx.id);
+            return showToast('新增失敗：' + error.message);
+          }
+        } else {
+          saveLocalFallback();
+        }
+      }
+
+      closeExpenseModal();
+      renderSplitTab();
+      showToast(sb ? '分帳已儲存並同步至雲端' : '分帳已儲存（本機模式）');
+    }
+
+    async function recordQuickSettlement(from, to, twdAmt) {
+      const nowIso = new Date().toISOString();
+      const newEx = {
+        id: 'settle_' + Date.now(),
+        expense_date: '結算',
+        category: 'settle',
+        title: `${from} 還款給 ${to}`,
+        currency: 'TWD',
+        amount: twdAmt,
+        payer: from,
+        split_mode: 'exact',
+        shares: { [to]: twdAmt },
+        note: '一鍵結清紀錄',
+        created_at: nowIso,
+        updated_at: nowIso
+      };
+      state.expenses.unshift(newEx);
+      renderSplitTab();
+      if (sb) {
+        const { error } = await sb.from('trip_expenses').insert(newEx);
+        if (error) {
+          state.expenses = state.expenses.filter(x => x.id !== newEx.id);
+          renderSplitTab();
+          return showToast('還款同步失敗：' + error.message);
+        }
+        showToast(`已記錄 ${from} 還款給 ${to} ${fmtTwd(twdAmt)}`);
+      } else {
+        saveLocalFallback();
+        showToast(`已記錄還款 ${fmtTwd(twdAmt)}`);
+      }
+    }
+
+    async function deleteExpense(exId) {
+      const backup = [...state.expenses];
+      state.expenses = state.expenses.filter(x => x.id !== exId);
+      renderSplitTab();
+      if (sb) {
+        const { error } = await sb.from('trip_expenses').delete().eq('id', exId);
+        if (error) {
+          state.expenses = backup;
+          renderSplitTab();
+          return showToast('刪除失敗：' + error.message);
+        }
+        showToast('已從雲端移除分帳紀錄');
+      } else {
+        saveLocalFallback();
+        showToast('已移除分帳紀錄');
+      }
+    }
+
+    function openSplitSettingsModal() {
+      document.getElementById('modalSplitRate').value = state.splitSettings.jpy_rate || 0.215;
+      document.getElementById('modalNewMemberInput').value = '';
+      renderSettingsMembersEditor(getKnownSplitMembers());
+      document.getElementById('splitSettingsModal').classList.remove('hidden');
+    }
+
+    function closeSplitSettingsModal() {
+      document.getElementById('splitSettingsModal').classList.add('hidden');
+    }
+
+    function renderSettingsMembersEditor(list) {
+      const el = document.getElementById('modalMembersEditor');
+      if (!list || list.length === 0) {
+        el.innerHTML = '<p class="text-xs text-slate-400">目前尚未建立成員，可從下方新增，或直接於「記一筆」時自由輸入名字。</p>';
+        return;
+      }
+      el.innerHTML = list.map((name, idx) => `
+        <div class="flex items-center gap-1.5 member-edit-row">
+          <input type="text" data-old-name="${escapeHtml(name)}" value="${escapeHtml(name)}" class="member-name-input flex-1 min-w-0 px-3 py-1.5 rounded-xl border border-slate-200 text-xs font-semibold" />
+          <button type="button" onclick="this.closest('.member-edit-row').remove()" class="px-2 py-1.5 rounded-lg text-xs text-slate-400 hover:text-rose-600 hover:bg-rose-50 shrink-0">移除</button>
+        </div>
+      `).join('');
+    }
+
+    function addMemberRowInSettings() {
+      const inp = document.getElementById('modalNewMemberInput');
+      const name = inp.value.trim();
+      if (!name) return;
+      const cur = Array.from(document.querySelectorAll('#modalMembersEditor .member-name-input')).map(i => i.value.trim()).filter(Boolean);
+      if (cur.includes(name)) return showToast('此成員名稱已存在');
+      cur.push(name);
+      // Preserve old-name mapping for existing rows while appending the new row
+      const el = document.getElementById('modalMembersEditor');
+      if (el.querySelectorAll('.member-edit-row').length === 0) el.innerHTML = '';
+      const row = document.createElement('div');
+      row.className = 'flex items-center gap-1.5 member-edit-row';
+      row.innerHTML = `<input type="text" data-old-name="" value="${escapeHtml(name)}" class="member-name-input flex-1 min-w-0 px-3 py-1.5 rounded-xl border border-slate-200 text-xs font-semibold" /><button type="button" onclick="this.closest('.member-edit-row').remove()" class="px-2 py-1.5 rounded-lg text-xs text-slate-400 hover:text-rose-600 hover:bg-rose-50 shrink-0">移除</button>`;
+      el.appendChild(row);
+      inp.value = '';
+    }
+
+    async function saveSplitSettings() {
+      const rate = parseFloat(document.getElementById('modalSplitRate').value);
+      if (!(rate > 0)) return showToast('請輸入大於 0 的匯率');
+
+      const renameMap = {};
+      const nextMembers = [];
+      document.querySelectorAll('#modalMembersEditor .member-name-input').forEach(inp => {
+        const oldName = (inp.dataset.oldName || '').trim();
+        const newName = inp.value.trim();
+        if (newName && !nextMembers.includes(newName)) nextMembers.push(newName);
+        if (oldName && newName && oldName !== newName) renameMap[oldName] = newName;
+      });
+
+      state.splitSettings.jpy_rate = rate;
+      state.splitSettings.members = nextMembers;
+
+      // Propagate member renames to existing expenses so balances stay consistent
+      const changedExpenses = [];
+      if (Object.keys(renameMap).length > 0) {
+        const nowIso = new Date().toISOString();
+        state.expenses.forEach(ex => {
+          let dirty = false;
+          if (ex.payer && renameMap[ex.payer]) {
+            ex.payer = renameMap[ex.payer];
+            dirty = true;
+          }
+          const newShares = {};
+          Object.entries(ex.shares || {}).forEach(([k, v]) => {
+            const nk = renameMap[k] || k;
+            if (nk !== k) dirty = true;
+            newShares[nk] = (newShares[nk] || 0) + Number(v || 0);
+          });
+          if (dirty) {
+            ex.shares = newShares;
+            ex.updated_at = nowIso;
+            changedExpenses.push(ex);
+          }
+        });
+      }
+
+      await syncSplitSettingsToCloud();
+      if (sb && changedExpenses.length > 0) {
+        await Promise.all(changedExpenses.map(ex =>
+          sb.from('trip_expenses').update({ payer: ex.payer, shares: ex.shares, updated_at: ex.updated_at }).eq('id', ex.id)
+        ));
+      } else if (!sb) {
+        saveLocalFallback();
+      }
+
+      closeSplitSettingsModal();
+      renderSplitTab();
+      showToast(sb ? '成員與匯率已同步至雲端' : '成員與匯率已儲存');
+    }
+
+    function exportExpensesCsv() {
+      if (state.expenses.length === 0) return showToast('目前尚無分帳紀錄可匯出');
+      const rows = [['日期', '分類', '消費項目', '幣別', '金額', '換算台幣', '付款人', '分攤明細', '備註']];
+      state.expenses.forEach(ex => {
+        const meta = EXPENSE_CAT_META[ex.category] || EXPENSE_CAT_META.other;
+        const shareStr = Object.entries(ex.shares || {}).filter(([, v]) => Number(v) > 0).map(([k, v]) => `${k}:${v}`).join(' / ');
+        rows.push([
+          ex.expense_date || '',
+          meta.label,
+          ex.title || '',
+          ex.currency || 'JPY',
+          ex.amount || 0,
+          Math.round(splitToTwd(ex.amount, ex.currency)),
+          ex.payer || '',
+          shareStr,
+          ex.note || ''
+        ]);
+      });
+      const csv = '\uFEFF' + rows.map(r => r.map(v => `"${String(v).replace(/"/g, '""')}"`).join(',')).join('\n');
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'hokkaido_tokyo_trip_expenses.csv';
+      a.click();
+      showToast('已匯出分帳 CSV 檔');
+    }
+
     function toggleMobileMap(forceShow) {
       state.mobileShowMap = typeof forceShow === 'boolean' ? forceShow : !state.mobileShowMap;
       const leftPane = document.getElementById('leftPane');
@@ -1995,12 +3032,21 @@
 
       document.getElementById('mobileMapToggle').addEventListener('click', () => toggleMobileMap());
 
+      document.addEventListener('click', (e) => {
+        const wrap = document.getElementById('themePickerWrap');
+        const menu = document.getElementById('themeMenu');
+        if (wrap && menu && !wrap.contains(e.target)) menu.classList.add('hidden');
+      });
+
+      applyTheme((function(){ try { return localStorage.getItem('trip_theme_v1') || 'snow'; } catch(e) { return 'snow'; } })());
+
       await initSupabase();
       updateVisitedBadge();
       renderItinerary();
       renderPlacesDirectory();
       renderSupermarkets();
       renderChecklist();
+      renderSplitTab();
       initMap();
       if (window.lucide) lucide.createIcons();
     });
